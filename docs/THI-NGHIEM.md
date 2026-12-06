@@ -1,0 +1,25 @@
+# Giao thức đánh giá
+
+## Dữ liệu và cách tránh điều chỉnh theo tập giữ riêng
+
+Manifest `data/splits.json` cố định 800 test phát triển và 200 test giữ riêng từ commit dataset ghi trong manifest. Không xem tập giữ riêng như test bí mật của BTC. Trước khi đo, cố định commit mã và ghi mã commit vào từng bản ghi. Nếu thay đổi thuật toán sau khi đã xem kết quả giữ riêng, báo rõ việc tập đó không còn là đánh giá độc lập cho phiên bản mới.
+
+## Bài đo
+
+- Chạy baseline và adaptive trên cùng máy, cùng danh sách, mỗi test có deadline giám sát 120 giây.
+- Ghi JSONL một dòng sau mỗi test: hợp lệ, số bộ, WA, tỷ lệ sử dụng, thời gian, timeout, thuật toán và commit.
+- Chạy hai lượt tuần tự để tránh chúng cạnh tranh CPU với nhau. Không suy luận nghiệm tối ưu từ việc thuật toán thất bại.
+- Ghi phiên bản binary PackingSolver và thư viện đã dùng. So sánh với checker nội bộ; chỉ gọi là hợp lệ chính thức sau khi được checker BTC xác nhận.
+
+Ví dụ trên xiroserver, sau khi tạo thư mục `results` và chọn tên file chưa tồn tại:
+
+```sh
+.venv/bin/python -m nesting.evaluate --manifest data/splits.json --data data/training/train --split held_out --output results/heldout-baseline.jsonl --engine baseline --limit 120 --revision <commit>
+.venv/bin/python -m nesting.evaluate --manifest data/splits.json --data data/training/train --split held_out --output results/heldout-adaptive.jsonl --engine adaptive --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular" --limit 120 --revision <commit>
+```
+
+Lệnh không ghi đè file kết quả. Kết quả được flush theo từng test nhưng chưa hỗ trợ tiếp tục một lần chạy bị gián đoạn. Công cụ benchmark chưa thay thế quy trình đo của BTC và không kiểm soát được tải của những dịch vụ khác trên cùng máy.
+
+## Kiểm tra mạng
+
+Một lượt phát triển trên xiroserver đã được theo dõi với `strace -f -e trace=network`; không ghi nhận lời gọi hệ thống mạng trong lượt đó. Đây là bằng chứng cho **một lần chạy**, không chứng minh mọi đường thực thi luôn không có mạng. Không tạo được network namespace không đặc quyền trên máy tại thời điểm thử.

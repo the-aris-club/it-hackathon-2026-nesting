@@ -131,3 +131,119 @@ def test_pack_empty_solution(tmp_path):
         check=True,
     )
     assert json.loads(run.stdout) == {"placements": []}
+
+
+def test_optimize_finds_more_sets(tmp_path):
+    problem = {"L": 5, "W": 2, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(problem))
+    binary = tmp_path / "fixture_solver"
+    binary.write_text(
+        "#!/usr/bin/env python3\nimport json, sys\n"
+        'items = [{"id":0,"x":1,"y":1,"angle":0,"mirror":False},'
+        '{"id":0,"x":4,"y":1,"angle":0,"mirror":False}]\n'
+        'json.dump({"bins":[{"id":0,"copies":1,"items":items}]},'
+        'open(sys.argv[sys.argv.index("--certificate")+1],"w"))\n'
+    )
+    binary.chmod(0o755)
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting",
+            "optimize",
+            str(path),
+            "--binary",
+            str(binary),
+            "--seconds",
+            "3",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=5,
+    )
+    result = validate(problem, json.loads(run.stdout))
+    assert result.valid
+    assert result.sets == 2
+
+
+def test_optimize_saves_before_timeout(tmp_path):
+    problem = {"L": 5, "W": 2, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(problem))
+    binary = tmp_path / "slow_solver"
+    binary.write_text("#!/usr/bin/env python3\nimport time\ntime.sleep(10)\n")
+    binary.chmod(0o755)
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting",
+            "optimize",
+            str(path),
+            "--binary",
+            str(binary),
+            "--seconds",
+            "1.5",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=3,
+    )
+    result = validate(problem, json.loads(run.stdout))
+    assert result.valid
+    assert result.sets == 1
+
+
+def test_optimize_rejects_missing_binary(tmp_path):
+    problem = {"L": 5, "W": 2, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(problem))
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting",
+            "optimize",
+            str(path),
+            "--binary",
+            str(tmp_path / "missing"),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert run.returncode != 0
+
+
+def test_evaluate_writes_each_record(tmp_path):
+    problem = {"L": 10, "W": 10, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    (tmp_path / "case.json").write_text(json.dumps(problem))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"development": ["case.json"], "held_out": []}))
+    output = tmp_path / "records.jsonl"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting.evaluate",
+            "--manifest",
+            str(manifest),
+            "--data",
+            str(tmp_path),
+            "--split",
+            "development",
+            "--output",
+            str(output),
+            "--limit",
+            "2",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    records = [json.loads(line) for line in output.read_text().splitlines()]
+    assert len(records) == 1
+    assert records[0]["valid"] is True
+    assert records[0]["split"] == "development"

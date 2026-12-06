@@ -1,0 +1,26 @@
+# Kịch bản demo và phản biện — bản nháp
+
+Thể lệ mô tả tối đa 12 slide, 5 phút thuyết trình, 3 phút hỏi đáp và video tối đa 3 phút. Cần kiểm tra lại quy định cuối cùng của BTC.
+
+## Dàn ý 8 slide
+
+1. Bài toán và mục tiêu: nhiều bộ hoàn chỉnh hơn, không chỉ nhiều mảnh.
+2. Ràng buộc: không lật, khe 1 mm, đủ bộ, thời gian, JSON.
+3. Kiến trúc: input → nghiệm nền → thử mục tiêu → kiểm tra → checkpoint → output.
+4. Thuật toán: PackingSolver cho nghiệm ứng viên; thử nhiều mục tiêu; không xem thất bại là chứng minh bất khả thi.
+5. Kiểm chứng: số lượng, biến đổi cứng, biên và khoảng cách; checker BTC cần đối chiếu.
+6. Kết quả: chỉ trình bày phép đo có thể tái lập; phân biệt tập phát triển, giữ riêng và test BTC.
+7. Ứng dụng, giới hạn và phương án dự phòng khi quá thời gian.
+8. Vai trò đội, AI, thư viện, khai báo và hướng phát triển.
+
+## Video tối đa 3 phút
+
+0:00–0:25 giới thiệu đề; 0:25–1:10 nhập dữ liệu; 1:10–2:10 chạy solver và kiểm tra kết quả; 2:10–2:40 giải thích kết quả; 2:40–3:00 nêu giới hạn và AI. Dùng bản ghi thật, không dựng kết quả hoặc gọi checker nội bộ là checker chính thức.
+
+## Câu hỏi phản biện
+
+- **Có chứng minh tối ưu không?** Không, trừ khi nghiệm chạm một cận trên hợp lệ hoặc có chứng chỉ độc lập.
+- **AI làm gì?** Hỗ trợ khảo sát, viết mã và kiểm thử; đội phải hiểu, kiểm tra và khai báo chính xác.
+- **Vì sao không vi phạm mạng?** Các dependency phải được chuẩn bị trước; solver không cần truy cập mạng trong lúc chạy.
+- **Nếu solver thất bại?** Trả nghiệm đã kiểm tra gần nhất hoặc danh sách rỗng hợp lệ; không xuất nghiệm dở dang.
+- **Tập giữ riêng có phải test BTC?** Không. Nó chỉ là tập nội bộ từ dữ liệu công khai.

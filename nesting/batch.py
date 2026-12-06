@@ -60,13 +60,15 @@ def run_case(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=float, default=120.0)
-    parser.add_argument("--engine", choices=("baseline", "packing"), default="baseline")
+    parser.add_argument(
+        "--engine", choices=("baseline", "packing", "adaptive"), default="baseline"
+    )
     parser.add_argument("--binary")
     parser.add_argument("--sets", type=int, default=1)
     parser.add_argument("inputs", nargs="+")
     args = parser.parse_args()
-    if args.engine == "packing" and not args.binary:
-        parser.error("packing requires --binary")
+    if args.engine in ("packing", "adaptive") and not args.binary:
+        parser.error("packing and adaptive require --binary")
     print(
         json.dumps(
             [

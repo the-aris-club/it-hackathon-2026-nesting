@@ -7,9 +7,11 @@ Xác nhận với BTC trước khi dùng lại mã viết trước, dữ liệu,
 
 - Lệnh `solve` dùng **baseline xếp theo khung chữ nhật bao ngoài và hàng**, không xoay. Nó không thể tận dụng các vùng lõm và không bảo đảm tối ưu.
 - Lệnh `pack` dùng PackingSolver để thử một số bộ **được chỉ định**. Bộ chuyển đổi từ chối certificate không đủ bộ hoặc không hợp lệ theo checker nội bộ. Đây chưa phải bộ tự tìm số bộ tối đa; không tìm được nghiệm cũng không chứng minh bất khả thi.
+- Lệnh `optimize` thử nhiều mục tiêu và ghi checkpoint sau khi kiểm tra mỗi nghiệm. Nó dùng cận diện tích và giới hạn thực nghiệm 2.000 mảnh; tìm kiếm bằng heuristic không chứng minh tối ưu và có thể bỏ sót nghiệm tốt.
 - Checker nội bộ dùng Shapely cho đa giác và phép tính giải tích cho hình tròn. Nó độc lập với solver, nhưng **không phải checker BTC**, chưa được đối chiếu với checker chính thức và có thể nghiêm ngặt hơn do dung sai.
 - Tìm kiếm bị giới hạn bằng đồng hồ trong solver. **Lệnh `solve` không bảo đảm deadline cứng toàn tiến trình**: đọc input, xác minh và in output nằm ngoài ngân sách tìm kiếm.
 - Batch benchmark giám sát toàn bộ tiến trình bằng timeout; quá hạn được ghi là thất bại. Điều này không chứng minh máy chấm BTC đo thời gian giống vậy.
+- `optimize` dùng tiến trình giám sát và chừa thời gian dự phòng. Thời gian đọc input, kiểm tra cuối và xuất dữ liệu vẫn có thể vượt ngân sách; chưa có bảo đảm deadline cứng với mọi input hoặc khi hệ điều hành quá tải.
 - Mã thử nghiệm được hỗ trợ bởi AI; khai báo theo mẫu BTC và kiểm tra giấy phép trước khi sử dụng trong cuộc thi.
 
 ## Cài đặt
@@ -34,6 +36,10 @@ cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --
 # Một test, có giới hạn thời gian toàn tiến trình bằng subprocess.
 .venv/bin/python -m nesting.batch --limit 120 data/training/train/set_000000.json
 .venv/bin/python -m nesting.batch --limit 120 --engine packing --sets 30 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular" data/training/train/set_000000.json
+.venv/bin/python -m nesting.batch --limit 120 --engine adaptive --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular" data/training/train/set_000000.json
+
+# Tự tìm nhiều mục tiêu; input từ file hoặc stdin (-).
+.venv/bin/python -m nesting optimize data/training/train/set_000000.json --seconds 115 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
 
 # Thử một số bộ cố định với PackingSolver đã build ở local.
 .venv/bin/python -m nesting pack data/training/train/set_000000.json --sets 1 --seconds 20 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
@@ -47,7 +53,7 @@ cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --
 
 `benchmark` là lệnh nội bộ đo search và kiểm tra trên một input; `nesting.batch` là lớp giám sát deadline. `--seconds` là ngân sách tìm kiếm, **không phải** giới hạn cứng toàn tiến trình. Kết quả không hợp lệ được thay bằng danh sách rỗng ở lệnh `solve`.
 
-PackingSolver đã được build và thử nghiệm trên macOS từ commit trong `PROVENANCE.md`. Trên test phát triển `set_000000.json`, benchmark với cùng giới hạn 120 giây cho baseline **17 bộ**, còn PackingSolver khi thử mục tiêu 30 bộ cho **30 bộ**. Hai kết quả qua checker nội bộ; thời gian toàn tiến trình quan sát lần lượt khoảng 0,11 và 16,37 giây. Phép thử này không chứng minh đó là số bộ tối đa và không đại diện cho toàn bộ dữ liệu. **Chưa đánh giá hiệu quả cạnh tranh hoặc xác nhận tương đương checker BTC.**
+PackingSolver đã được build trên macOS và xiroserver Linux từ commit trong `PROVENANCE.md`. Trên test phát triển `set_000000.json`, benchmark macOS với cùng giới hạn 120 giây cho baseline **17 bộ**, còn PackingSolver khi thử mục tiêu 30 bộ cho **30 bộ**. Hai kết quả qua checker nội bộ; thời gian toàn tiến trình quan sát lần lượt khoảng 0,11 và 16,37 giây. Phép thử này không chứng minh đó là số bộ tối đa và không đại diện cho toàn bộ dữ liệu. **Chưa đánh giá hiệu quả cạnh tranh hoặc xác nhận tương đương checker BTC.**
 
 Để tái lập build cần CMake >= 3.28, trình biên dịch C++ và mạng để tải dependencies. Cài CMake vào môi trường ảo rồi chạy:
 
@@ -78,8 +84,8 @@ Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt
 
 ## Hạn chế và việc tiếp theo
 
-1. Mở rộng adapter PackingSolver thành bộ tìm kiếm nhiều giá trị số bộ; benchmark hiện chỉ thử một mục tiêu cố định cho mỗi lần chạy. Không suy ra kết quả từ tài liệu dự án.
+1. Đo và cải thiện bộ tìm kiếm nhiều mục tiêu; so sánh với các thuật toán khác. Không suy ra kết quả từ tài liệu dự án.
 2. Xác minh checker chính thức, giao diện chạy, máy chấm, deadline và quy tắc mã viết trước với BTC.
 3. Đối chiếu checker nội bộ với các trường hợp sát dung sai, sai hình dạng, va chạm và dữ liệu thực tế.
 4. Cải thiện solver, xử lý deadline toàn tiến trình và đánh giá tập giữ riêng sau khi chốt thuật toán.
-5. Đồng bộ và chạy trên homelab khi worker hỗ trợ chạy lệnh; không suy ra kết quả Linux từ Mac.
+5. Xác nhận giới hạn tài nguyên và giao diện máy chấm; kết quả xiroserver không thay thế kết quả trên máy BTC.
