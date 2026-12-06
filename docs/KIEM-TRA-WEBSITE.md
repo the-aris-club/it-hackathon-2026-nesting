@@ -1,0 +1,24 @@
+# Kiểm tra giao diện website được dẫn trong đề
+
+Ngày 06/12/2026, thử tại <https://it-hackathon-2026.vercel.app/>. **Chưa có xác nhận của BTC rằng đây là checker dùng để chấm chính thức.** Không nhấn nút “Nộp” và không gửi hồ sơ.
+
+## Kết quả quan sát
+
+1. Dán nội dung input `data/training/train/set_000000.json` vào ô JSON đầu vào để giao diện dùng một nguồn dữ liệu với 6 loại mảnh.
+2. Nạp `results/site-baseline-17.json`, là nghiệm baseline gồm 17 bộ / 204 mảnh. Giao diện hiển thị **“Vi phạm 0”** và “Không có vi phạm nào! Mọi mảnh đều hợp lệ.” Ảnh: `evidence/website-baseline.png`.
+3. Giao diện hiển thị lại output với mã mảnh như `E1`, `A2`, thay vì ID gốc như `piece0`. Vì vậy không mặc định JSON được website xuất ra tuân thủ cùng quy tắc ID của bài thi.
+4. Trên cùng input, nạp `results/set_000000-packing-30.json`, nghiệm 30 bộ có góc xoay tự do và được checker nội bộ chấp nhận. Giao diện báo **“Tệp bố trí không hợp lệ”** và giữ lại bố trí cũ. Ví dụ một mảnh trong tệp có góc khoảng 89,394944°.
+
+Có thể tạo lại tệp baseline trên máy đã cài dependency bằng lệnh dưới. Output chỉ là dữ liệu nghiên cứu, không khẳng định được phép dùng lại trong cuộc thi:
+
+```sh
+.venv/bin/python -m nesting solve data/training/train/set_000000.json --seconds 10 > results/site-baseline-17.json
+```
+
+Kiểm tra tĩnh bundle [index-DDIBCydP.js](https://it-hackathon-2026.vercel.app/assets/index-DDIBCydP.js), SHA-256 `db342bf2d90610ffe57d47591fff0f12cb1dba50479ca769f1dbf14a537bb338`, cho thấy nhánh khôi phục góc từ `vertices` thử các góc 0°, 90°, 180°, 270°; còn một nhánh khác đọc các trường `rotation`, `x`, `y`. Bundle cũng đặt giới hạn 400 mảnh cho giao diện. Đây là quan sát về **một phiên bản giao diện**, không phải xác nhận về checker chấm bài.
+
+**Không kết luận nghiệm 30 bộ sai chỉ từ thông báo nạp thất bại.** Đề cho phép xoay bất kỳ và quy định output bằng các đỉnh, trong khi giao diện có thể có giới hạn nhập riêng. Cần hỏi BTC cách nộp và checker chính thức.
+
+## Video
+
+`deliverables/Demo-website-baseline-khong-loi.mp4` ghi thao tác nạp bố trí baseline vào giao diện và mở bảng 0 vi phạm. `deliverables/Demo-nghien-cuu-khong-loi.mp4` ghép phần mở/kết nháp với đoạn ghi này, dài khoảng 62,5 giây. Cả hai không có lời và không chứng minh website là checker chính thức; cần đội thuyết minh và hoàn thiện trước khi cân nhắc nộp.

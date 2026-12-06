@@ -8,3 +8,5 @@
 | AI | OpenAI GPT-6.1 Terra trong OpenCode | Hỗ trợ khảo sát, thiết kế, viết mã, kiểm thử và tài liệu. Người dự thi cần kiểm tra, hiểu và khai báo phạm vi sử dụng thực tế theo mẫu BTC. |
 
 Repository thử nghiệm này không cấp quyền sử dụng tài nguyên của bên thứ ba. Không coi ghi chép này là giấy phép hay xác nhận của BTC.
+
+Kiểm kê file license tìm thấy trong cây build và các thư viện động trên xiroserver: `docs/PHU-THUOC-VA-GIAY-PHEP.md`. Kiểm kê đó chưa chứng minh đầy đủ nghĩa vụ phân phối.

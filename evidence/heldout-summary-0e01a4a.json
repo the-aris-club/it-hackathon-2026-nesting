@@ -1,0 +1,37 @@
+{
+  "cases": 200,
+  "revision": "0e01a4a3c78effd652c4268f332f1691a64d17ee",
+  "dataset_commit": "74dc598ba24ae50e4b483cc6d452a932927db66c",
+  "limit": 120.0,
+  "baseline": {
+    "valid": 200,
+    "timeouts": 0,
+    "sets_sum": 1766,
+    "waste_sum": 1109769029.2057924,
+    "utilization_mean": 0.3834616504412264,
+    "elapsed_mean": 0.45388848469563525,
+    "elapsed_median": 0.411431142987567,
+    "elapsed_max": 1.4432279040047433
+  },
+  "adaptive": {
+    "valid": 200,
+    "timeouts": 0,
+    "sets_sum": 3580,
+    "waste_sum": 407356467.93517,
+    "utilization_mean": 0.7736908511471278,
+    "elapsed_mean": 44.25136113416927,
+    "elapsed_median": 44.79708696602029,
+    "elapsed_max": 79.19382572098402
+  },
+  "comparison": {
+    "wins": 199,
+    "ties": 1,
+    "losses": 0
+  },
+  "waste_reduction_fraction": 0.6329358116736281,
+  "hashes": {
+    "baseline_sha256": "168c8c3e7ac96d89aaa9975932289b91fad98b834391a79d5a8c26366007a1c0",
+    "adaptive_sha256": "d1537498f78d2672976fa27855e645ea442698b13df377d2a58d716e860de28f"
+  },
+  "geometry_independently_verified": false
+}

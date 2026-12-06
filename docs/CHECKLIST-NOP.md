@@ -1,0 +1,28 @@
+# Checklist trước khi nộp bài
+
+**Trạng thái: chưa đủ điều kiện nộp chính thức.** Các tài liệu và mã trong repo chỉ là bản nghiên cứu trước cuộc thi.
+
+## Đội dự thi và BTC
+
+- [ ] Thành lập đội **3–5 người đủ điều kiện**, chỉ định trưởng đội và phân công việc thực tế.
+- [ ] Điền thông tin đội, đề tài và phần thuyết minh theo mẫu BTC; không tự điền hay gửi thông tin định danh nhạy cảm khi chưa xác nhận yêu cầu.
+- [ ] Duyệt và gửi câu hỏi ở `docs/CAU-HOI-BTC.md`; xác nhận giờ khóa mã, hạn nộp, tiêu chí giải và cách kết hợp leaderboard.
+- [ ] Xác nhận đề chính thức, môi trường chấm, định dạng vào/ra, cách đo 2 phút và checker chính thức.
+- [ ] Xác nhận phạm vi được phép sử dụng lại mã viết trước, thư viện, binary và dữ liệu; khai báo theo quy định BTC.
+
+## Sản phẩm
+
+- [ ] Tạo repo chính thức đúng thời điểm và cho BTC quyền đọc theo thể lệ; không nhầm repo nghiên cứu này với repo nộp.
+- [ ] Đối chiếu output với checker BTC trên các trường hợp biên và test thực; checker nội bộ chưa đủ thay thế.
+- [ ] Kiểm tra chạy offline và deadline trên môi trường BTC. Budget hiện tại không bảo đảm deadline cứng trong mọi điều kiện.
+- [ ] Hoàn tất rà giấy phép của PackingSolver và mọi dependency được phân phối, cộng với quyền dùng dữ liệu; kiểm kê sơ bộ ở `docs/PHU-THUOC-VA-GIAY-PHEP.md`.
+- [ ] Khai báo trung thực AI và mã bên thứ ba theo mẫu chính thức; thành viên phải hiểu và giải thích được giải pháp.
+
+## Hồ sơ và trình bày
+
+- [ ] Cập nhật `deliverables/IT-Hackathon-Ban-nhap.pptx` bằng tên đội, kết quả được phép sử dụng và xác nhận mới nhất; giới hạn slide theo BTC.
+- [ ] Bổ sung thuyết minh và ghi thao tác chạy solver; video 62,5 giây hiện có ghi website với baseline nhưng không có lời và chưa thể xem là video nộp cuối cùng.
+- [ ] Luyện thuyết trình và phản biện trong giới hạn BTC; chuẩn bị trả lời về checker, thời gian, AI và giới hạn thuật toán.
+- [ ] Kiểm tra README, link repo, slide, video và mốc khóa mã; chỉ gửi/nộp sau khi đội duyệt.
+
+Các giới hạn thời gian và số slide ở trên dựa trên thể lệ hiện có; BTC có thể cập nhật và cần xác nhận.

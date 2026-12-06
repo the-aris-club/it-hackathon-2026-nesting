@@ -26,7 +26,7 @@ Nguồn thô trên xiroserver: `results/baseline-dev-5-linux.json` và `results/
 
 ## Giới hạn
 
-- Đã bắt đầu một lượt đánh giá 200 test giữ riêng; chỉ báo kết quả sau khi có dữ liệu hoàn chỉnh hoặc ghi rõ số test thực sự hoàn thành.
+- Lượt đánh giá 200 test giữ riêng đã hoàn tất; xem `docs/KET-QUA-HELDOUT.md` để biết số liệu và giới hạn.
 - Test giữ riêng được chia từ dữ liệu công khai, không phải test ẩn của BTC.
 - Không bảo đảm output được BTC chấp nhận, thời gian đáp ứng trên máy BTC, hoặc kết quả này cạnh tranh với các đội khác.
 - Test hệ thống mạng bằng `strace` chỉ bao phủ một lượt cụ thể; không thay thế kiểm thử offline toàn diện.

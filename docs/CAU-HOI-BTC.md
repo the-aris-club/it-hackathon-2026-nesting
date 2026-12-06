@@ -16,6 +16,7 @@ Kính gửi Ban Tổ chức,
 7. Mẫu khai báo AI và mã nguồn mở ở đâu? AI có thể hỗ trợ viết mã trong thời gian thi theo những điều kiện nào?
 8. Mẫu đăng ký có yêu cầu thông tin CCCD/tài khoản ngân hàng, trong khi thể lệ nói thông tin chi trả được thu từ người đạt giải. Có thể để trống các trường này khi đăng ký không?
 9. Xác nhận quyền sử dụng tập huấn luyện công khai, số đội được vào chung kết và số lần commit bắt buộc.
+10. Giao diện website đang đổi mã mảnh khi xuất, giới hạn 400 mảnh và từ chối nạp một tệp chỉ có `vertices` với góc xoay tự do. Đây có phải giới hạn riêng của giao diện? Checker chính thức có chấp nhận output đúng schema đề và góc bất kỳ không? Chi tiết tái hiện: `docs/KIEM-TRA-WEBSITE.md`.
 
 Chúng em xin cảm ơn BTC.
 

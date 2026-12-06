@@ -37,6 +37,8 @@ Tài liệu liên quan: [PackingSolver](https://github.com/fontanf/packingsolver
 
 Trên một test phát triển `set_000000.json`, baseline đạt 17 bộ; PackingSolver thử mục tiêu cố định đạt 30 bộ, theo checker nội bộ. Trên 20 test phát triển, baseline cho 20 nghiệm hợp lệ theo checker nội bộ. Đây không phải kết quả test ẩn, không phải đánh giá chính thức và không đại diện cho toàn bộ bộ dữ liệu.
 
+Trong một lượt trên 200 test giữ riêng từ dữ liệu công khai, adaptive được checker nội bộ đánh dấu hợp lệ 200/200, cao hơn baseline về số bộ trên 199 test và bằng trên 1 test. Tổng WA thấp hơn baseline khoảng 63,29% trên chính tập này. Xem `docs/KET-QUA-HELDOUT.md` để biết phương pháp và giới hạn; không dùng các số này làm khẳng định về test bí mật hoặc khả năng đạt giải.
+
 ## F. Sản phẩm dự kiến
 
 Chương trình đọc và xuất JSON; mã nguồn và README; quy trình benchmark; thuyết trình và demo theo giới hạn BTC. Phiên bản nộp chính thức, thành viên, lịch và quyền dùng mã viết trước đều phải xác nhận trước.

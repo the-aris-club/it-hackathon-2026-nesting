@@ -80,9 +80,17 @@ git -C data/training checkout 74dc598ba24ae50e4b483cc6d452a932927db66c
 
 Lượt kiểm tra đầu tiên với 20 test đầu của tập phát triển: 20/20 hợp lệ theo checker nội bộ, không có timeout; số bộ từ 4 đến 17. Kết quả thô trên máy chạy nằm ở `results/baseline-dev-20.json`, không được commit. Chưa có cơ sở so sánh với các đội khác hoặc phương pháp tiên tiến.
 
-Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt mục tiêu được đặt là hơn baseline 1 bộ trong mỗi test, với deadline 20 giây/lượt; kết quả nằm ở `results/packing-dev-5.json`. Thử nghiệm chưa tìm số bộ tối đa, chưa đánh giá tập giữ riêng và không đại diện cho kết quả các test còn lại.
+Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt mục tiêu được đặt là hơn baseline 1 bộ trong mỗi test, với deadline 20 giây/lượt; kết quả nằm ở `results/packing-dev-5.json`. Lượt thử này không tìm số bộ tối đa và không đại diện cho kết quả các test còn lại.
 
 Xem `docs/KET-QUA-SO-BO.md` cho pilot trên xiroserver, `docs/THI-NGHIEM.md` cho giao thức và các tài liệu nháp khác trong `docs/` cho hồ sơ, demo, khai báo và câu hỏi BTC.
+
+Kết quả 200 test giữ riêng của commit `0e01a4a` và giới hạn của phép đo nằm trong `docs/KET-QUA-HELDOUT.md`. Bản ghi và báo cáo máy đọc được lưu ở `evidence/`; `nesting.report` kiểm tra tính nhất quán số liệu, không kiểm tra lại hình học do bản ghi không chứa placements.
+
+```sh
+.venv/bin/python -m nesting.report --manifest data/splits.json --data data/training/train --baseline evidence/heldout-baseline-0e01a4a.jsonl --adaptive evidence/heldout-adaptive-0e01a4a.jsonl
+```
+
+Thuyết minh nháp (chưa điền trực tiếp mẫu BTC): `deliverables/Thuyet-minh-Ban-nhap.docx`; slide nháp có ghi chú: `deliverables/IT-Hackathon-Ban-nhap.pptx`; video ghép thao tác website không lời: `deliverables/Demo-nghien-cuu-khong-loi.mp4`. Xem `docs/KIEM-TRA-WEBSITE.md` để biết vì sao giao diện website chưa được coi là checker chính thức. Danh sách việc chưa thể hoàn thành thay đội/BTC: `docs/CHECKLIST-NOP.md`.
 
 ## Hạn chế và việc tiếp theo
 
