@@ -1,7 +1,7 @@
 from nesting.split import split_names
 
 
-def test_split_is_deterministic_disjoint_and_complete():
+def test_split_is_stable():
     names = [f"case_{n}.json" for n in range(10)]
     development, held_out = split_names(names)
     assert (len(development), len(held_out)) == (8, 2)

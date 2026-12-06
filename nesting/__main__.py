@@ -18,6 +18,7 @@ def main() -> None:
     parser.add_argument("input", help="problem JSON path, or - for stdin")
     parser.add_argument("--solution", help="placement JSON for validate")
     parser.add_argument("--binary", help="PackingSolver irregular executable")
+    parser.add_argument("--engine", choices=("baseline", "packing"), default="baseline")
     parser.add_argument(
         "--sets", type=int, default=1, help="number of complete sets to attempt"
     )
@@ -37,7 +38,9 @@ def main() -> None:
         if not args.solution:
             parser.error("validate requires --solution")
         solution = json.loads(Path(args.solution).read_text(encoding="utf-8"))
-    elif args.command == "pack":
+    elif args.command == "pack" or (
+        args.command == "benchmark" and args.engine == "packing"
+    ):
         if not args.binary:
             parser.error("pack requires --binary")
         solution = pack(problem, args.binary, args.sets, args.seconds)

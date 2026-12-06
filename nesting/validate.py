@@ -15,6 +15,7 @@ class Result:
     valid: bool
     sets: int
     waste: float
+    utilization: float
     errors: tuple[str, ...]
 
 
@@ -22,8 +23,10 @@ def _point(value: Any) -> tuple[float, float]:
     if not isinstance(value, (list, tuple)) or len(value) != 2:
         raise ValueError("invalid point")
     if any(
-        isinstance(v, bool) or not isinstance(v, (float, int)) or not isfinite(v)
-        for v in value
+        isinstance(coord, bool)
+        or not isinstance(coord, (float, int))
+        or not isfinite(coord)
+        for coord in value
     ):
         raise ValueError("invalid coordinate")
     return float(value[0]), float(value[1])
@@ -32,34 +35,39 @@ def _point(value: Any) -> tuple[float, float]:
 def _rigid(original: list[Any], placed: list[Any]) -> bool:
     if len(original) != len(placed) or len(original) < 3:
         return False
-    src = [_point(p) for p in original]
-    dst = [_point(p) for p in placed]
-    anchor = next(
-        (
-            i
-            for i in range(1, len(src))
-            if hypot(src[i][0] - src[0][0], src[i][1] - src[0][1]) > EPS
-        ),
-        None,
+    src = [_point(entry) for entry in original]
+    dst = [_point(entry) for entry in placed]
+    anchor = max(
+        range(1, len(src)),
+        key=lambda index: hypot(src[index][0] - src[0][0], src[index][1] - src[0][1]),
     )
-    if anchor is None:
+    src_dx, src_dy = src[anchor][0] - src[0][0], src[anchor][1] - src[0][1]
+    dst_dx, dst_dy = dst[anchor][0] - dst[0][0], dst[anchor][1] - dst[0][1]
+    length = hypot(src_dx, src_dy)
+    placed_length = hypot(dst_dx, dst_dy)
+    if length <= EPS or placed_length <= EPS or abs(placed_length - length) > EPS:
         return False
-    ax, ay = src[anchor][0] - src[0][0], src[anchor][1] - src[0][1]
-    bx, by = dst[anchor][0] - dst[0][0], dst[anchor][1] - dst[0][1]
-    length = hypot(ax, ay)
-    if abs(hypot(bx, by) - length) > EPS:
-        return False
-    c, s = (
-        (ax * bx + ay * by) / (length * length),
-        (ax * by - ay * bx) / (length * length),
+    cosine, sine = (
+        (src_dx * dst_dx + src_dy * dst_dy) / (length * placed_length),
+        (src_dx * dst_dy - src_dy * dst_dx) / (length * placed_length),
     )
     return all(
         hypot(
-            dst[i][0] - (dst[0][0] + c * (x - src[0][0]) - s * (y - src[0][1])),
-            dst[i][1] - (dst[0][1] + s * (x - src[0][0]) + c * (y - src[0][1])),
+            dst[index][0]
+            - (
+                dst[0][0]
+                + cosine * (x_coord - src[0][0])
+                - sine * (y_coord - src[0][1])
+            ),
+            dst[index][1]
+            - (
+                dst[0][1]
+                + sine * (x_coord - src[0][0])
+                + cosine * (y_coord - src[0][1])
+            ),
         )
         <= EPS
-        for i, (x, y) in enumerate(src)
+        for index, (x_coord, y_coord) in enumerate(src)
     )
 
 
@@ -78,20 +86,20 @@ def validate(problem: dict[str, Any], solution: dict[str, Any]) -> Result:
                 raise ValueError("set_id must be an integer")
             counts[placed["set_id"]][piece["id"]] += 1
             if "radius" in piece:
-                x, y = _point(placed["center"])
-                r = float(piece["radius"])
+                x_coord, y_coord = _point(placed["center"])
+                radius = float(piece["radius"])
                 if (
-                    x - r < -EPS
-                    or y - r < -EPS
-                    or x + r > problem["L"] + EPS
-                    or y + r > problem["W"] + EPS
+                    x_coord - radius < -EPS
+                    or y_coord - radius < -EPS
+                    or x_coord + radius > problem["L"] + EPS
+                    or y_coord + radius > problem["W"] + EPS
                 ):
                     raise ValueError("circle outside fabric")
-                shape: Any = Point(x, y)
+                shape: Any = Point(x_coord, y_coord)
             else:
                 if not _rigid(piece["vertices"], placed["vertices"]):
                     raise ValueError("invalid polygon transformation")
-                shape = Polygon([_point(p) for p in placed["vertices"]])
+                shape = Polygon([_point(entry) for entry in placed["vertices"]])
                 if not shape.is_valid:
                     raise ValueError("invalid polygon")
                 minx, miny, maxx, maxy = shape.bounds
@@ -102,19 +110,26 @@ def validate(problem: dict[str, Any], solution: dict[str, Any]) -> Result:
                     or maxy > problem["W"] + EPS
                 ):
                     raise ValueError("polygon outside fabric")
-                r = 0.0
+                radius = 0.0
             for other, other_r in shapes:
-                if shape.distance(other) - r - other_r < 1.0 - EPS:
+                if shape.distance(other) - radius - other_r < 1.0 - EPS:
                     raise ValueError("pieces too close")
-            shapes.append((shape, r))
-        expected = Counter({p["id"]: p["quantity"] for p in problem["pieces"]})
+            shapes.append((shape, radius))
+        expected = Counter(
+            {entry["id"]: entry["quantity"] for entry in problem["pieces"]}
+        )
         if any(count != expected for count in counts.values()):
             raise ValueError("incomplete set")
         set_area = sum(
-            p["quantity"]
-            * (pi * p["radius"] ** 2 if "radius" in p else Polygon(p["vertices"]).area)
-            for p in problem["pieces"]
+            entry["quantity"]
+            * (
+                pi * entry["radius"] ** 2
+                if "radius" in entry
+                else Polygon(entry["vertices"]).area
+            )
+            for entry in problem["pieces"]
         )
-        return Result(True, len(counts), area - len(counts) * set_area, ())
+        used = len(counts) * set_area
+        return Result(True, len(counts), area - used, used / area, ())
     except (KeyError, TypeError, ValueError, IndexError, OverflowError) as error:
-        return Result(False, 0, area, (str(error),))
+        return Result(False, 0, area, 0.0, (str(error),))

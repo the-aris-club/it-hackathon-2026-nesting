@@ -5,7 +5,7 @@ import sys
 from nesting.validate import validate
 
 
-def test_benchmark_reports_validity_and_runtime(tmp_path):
+def test_benchmark_report(tmp_path):
     problem = {"L": 10, "W": 10, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
     path = tmp_path / "case.json"
     path.write_text(json.dumps(problem))
@@ -21,7 +21,7 @@ def test_benchmark_reports_validity_and_runtime(tmp_path):
     assert report["seconds"] >= 0
 
 
-def test_timed_batch_enforces_a_process_deadline(tmp_path):
+def test_batch_deadline(tmp_path):
     problem = {"L": 10, "W": 10, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
     path = tmp_path / "case.json"
     path.write_text(json.dumps(problem))
@@ -37,7 +37,7 @@ def test_timed_batch_enforces_a_process_deadline(tmp_path):
     assert report[0]["elapsed"] < 2
 
 
-def test_timed_batch_reports_a_timeout(tmp_path):
+def test_batch_timeout(tmp_path):
     path = tmp_path / "case.json"
     path.write_text("{}")
     run = subprocess.run(
@@ -51,7 +51,7 @@ def test_timed_batch_reports_a_timeout(tmp_path):
     assert report[0]["timed_out"] is True
 
 
-def test_packing_solver_cli_converts_certificate_into_valid_json(tmp_path):
+def test_packing_certificate(tmp_path):
     problem = {"L": 10, "W": 10, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
     path = tmp_path / "case.json"
     path.write_text(json.dumps(problem))
@@ -87,3 +87,47 @@ def test_packing_solver_cli_converts_certificate_into_valid_json(tmp_path):
     result = validate(problem, json.loads(run.stdout))
     assert result.valid
     assert result.sets == 1
+    benchmark = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting.batch",
+            "--limit",
+            "3",
+            "--engine",
+            "packing",
+            "--binary",
+            str(binary),
+            "--sets",
+            "1",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    report = json.loads(benchmark.stdout)
+    assert report[0]["valid"] is True
+    assert report[0]["sets"] == 1
+
+
+def test_pack_empty_solution(tmp_path):
+    path = tmp_path / "case.json"
+    path.write_text(
+        json.dumps(
+            {"L": 10, "W": 10, "pieces": [{"id": "a", "quantity": 1, "radius": 100}]}
+        )
+    )
+    binary = tmp_path / "no_solution"
+    binary.write_text(
+        "#!/usr/bin/env python3\nimport json, sys\n"
+        'json.dump({"bins": None}, open(sys.argv[sys.argv.index("--certificate") + 1], "w"))\n'
+    )
+    binary.chmod(0o755)
+    run = subprocess.run(
+        [sys.executable, "-m", "nesting", "pack", str(path), "--binary", str(binary)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(run.stdout) == {"placements": []}

@@ -33,6 +33,7 @@ cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --
 
 # Một test, có giới hạn thời gian toàn tiến trình bằng subprocess.
 .venv/bin/python -m nesting.batch --limit 120 data/training/train/set_000000.json
+.venv/bin/python -m nesting.batch --limit 120 --engine packing --sets 30 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular" data/training/train/set_000000.json
 
 # Thử một số bộ cố định với PackingSolver đã build ở local.
 .venv/bin/python -m nesting pack data/training/train/set_000000.json --sets 1 --seconds 20 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
@@ -40,13 +41,13 @@ cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --
 # Kiểm thử và kiểm tra kiểu.
 .venv/bin/python -m pytest
 .venv/bin/python -m mypy nesting
-ruff format --check nesting tests
-ruff check nesting tests
+.venv/bin/ruff format --check nesting tests
+.venv/bin/ruff check nesting tests
 ```
 
 `benchmark` là lệnh nội bộ đo search và kiểm tra trên một input; `nesting.batch` là lớp giám sát deadline. `--seconds` là ngân sách tìm kiếm, **không phải** giới hạn cứng toàn tiến trình. Kết quả không hợp lệ được thay bằng danh sách rỗng ở lệnh `solve`.
 
-PackingSolver đã được build và thử nghiệm trên macOS từ commit trong `PROVENANCE.md`. Một test hình tròn tổng hợp và một test phát triển với mục tiêu một bộ đều tạo được nghiệm hợp lệ theo checker nội bộ. **Chưa đánh giá hiệu quả cạnh tranh hoặc xác nhận tương đương checker BTC.**
+PackingSolver đã được build và thử nghiệm trên macOS từ commit trong `PROVENANCE.md`. Trên test phát triển `set_000000.json`, benchmark với cùng giới hạn 120 giây cho baseline **17 bộ**, còn PackingSolver khi thử mục tiêu 30 bộ cho **30 bộ**. Hai kết quả qua checker nội bộ; thời gian toàn tiến trình quan sát lần lượt khoảng 0,11 và 16,37 giây. Phép thử này không chứng minh đó là số bộ tối đa và không đại diện cho toàn bộ dữ liệu. **Chưa đánh giá hiệu quả cạnh tranh hoặc xác nhận tương đương checker BTC.**
 
 Để tái lập build cần CMake >= 3.28, trình biên dịch C++ và mạng để tải dependencies. Cài CMake vào môi trường ảo rồi chạy:
 
@@ -73,9 +74,11 @@ git -C data/training checkout 74dc598ba24ae50e4b483cc6d452a932927db66c
 
 Lượt kiểm tra đầu tiên với 20 test đầu của tập phát triển: 20/20 hợp lệ theo checker nội bộ, không có timeout; số bộ từ 4 đến 17. Kết quả thô trên máy chạy nằm ở `results/baseline-dev-20.json`, không được commit. Chưa có cơ sở so sánh với các đội khác hoặc phương pháp tiên tiến.
 
+Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt mục tiêu được đặt là hơn baseline 1 bộ trong mỗi test, với deadline 20 giây/lượt; kết quả nằm ở `results/packing-dev-5.json`. Thử nghiệm chưa tìm số bộ tối đa, chưa đánh giá tập giữ riêng và không đại diện cho kết quả các test còn lại.
+
 ## Hạn chế và việc tiếp theo
 
-1. Mở rộng adapter PackingSolver thành bộ tìm kiếm nhiều giá trị số bộ và benchmark so sánh cùng dữ liệu, cùng thời hạn. Không suy ra kết quả từ tài liệu dự án.
+1. Mở rộng adapter PackingSolver thành bộ tìm kiếm nhiều giá trị số bộ; benchmark hiện chỉ thử một mục tiêu cố định cho mỗi lần chạy. Không suy ra kết quả từ tài liệu dự án.
 2. Xác minh checker chính thức, giao diện chạy, máy chấm, deadline và quy tắc mã viết trước với BTC.
 3. Đối chiếu checker nội bộ với các trường hợp sát dung sai, sai hình dạng, va chạm và dữ liệu thực tế.
 4. Cải thiện solver, xử lý deadline toàn tiến trình và đánh giá tập giữ riêng sau khi chốt thuật toán.

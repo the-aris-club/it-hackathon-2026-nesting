@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
+from nesting.constants import GAP
 from nesting.validate import validate
 
 
@@ -28,13 +29,16 @@ def pack(
             item.update(
                 {
                     "type": "polygon",
-                    "vertices": [{"x": x, "y": y} for x, y in piece["vertices"]],
+                    "vertices": [
+                        {"x": x_coord, "y": y_coord}
+                        for x_coord, y_coord in piece["vertices"]
+                    ],
                 }
             )
         item_types.append(item)
     instance = {
         "objective": "feasibility",
-        "parameters": {"item_item_minimum_spacing": 1.001},
+        "parameters": {"item_item_minimum_spacing": GAP},
         "bin_types": [
             {
                 "type": "rectangle",
@@ -71,6 +75,8 @@ def pack(
             )
         certificate = json.loads(cert_path.read_text(encoding="utf-8"))
     bins = certificate["bins"]
+    if bins is None or bins == []:
+        return {"placements": []}
     if len(bins) != 1 or bins[0]["id"] != 0 or bins[0].get("copies", 1) != 1:
         raise ValueError("certificate must contain one fabric sheet")
     counts: Counter[int] = Counter()
@@ -86,16 +92,19 @@ def pack(
         piece = problem["pieces"][index]
         set_id = counts[index] // piece["quantity"]
         counts[index] += 1
-        x, y = item["x"], item["y"]
+        x_coord, y_coord = item["x"], item["y"]
         placed: dict[str, Any] = {"set_id": set_id, "piece_id": piece["id"]}
         if "radius" in piece:
-            placed["center"] = [x, y]
+            placed["center"] = [x_coord, y_coord]
         else:
             angle = math.radians(item["angle"])
-            c, s = math.cos(angle), math.sin(angle)
+            cosine, sine = math.cos(angle), math.sin(angle)
             placed["vertices"] = [
-                [x + c * px - s * py, y + s * px + c * py]
-                for px, py in piece["vertices"]
+                [
+                    x_coord + cosine * orig_x - sine * orig_y,
+                    y_coord + sine * orig_x + cosine * orig_y,
+                ]
+                for orig_x, orig_y in piece["vertices"]
             ]
         placements.append(placed)
     solution = {"placements": placements}
