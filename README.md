@@ -82,6 +82,8 @@ Lượt kiểm tra đầu tiên với 20 test đầu của tập phát triển: 
 
 Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt mục tiêu được đặt là hơn baseline 1 bộ trong mỗi test, với deadline 20 giây/lượt; kết quả nằm ở `results/packing-dev-5.json`. Thử nghiệm chưa tìm số bộ tối đa, chưa đánh giá tập giữ riêng và không đại diện cho kết quả các test còn lại.
 
+Xem `docs/KET-QUA-SO-BO.md` cho pilot trên xiroserver, `docs/THI-NGHIEM.md` cho giao thức và các tài liệu nháp khác trong `docs/` cho hồ sơ, demo, khai báo và câu hỏi BTC.
+
 ## Hạn chế và việc tiếp theo
 
 1. Đo và cải thiện bộ tìm kiếm nhiều mục tiêu; so sánh với các thuật toán khác. Không suy ra kết quả từ tài liệu dự án.
