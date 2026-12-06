@@ -13,7 +13,7 @@
 ## Sản phẩm
 
 - [ ] Tạo repo chính thức đúng thời điểm và cho BTC quyền đọc theo thể lệ; không nhầm repo nghiên cứu này với repo nộp.
-- [ ] Đối chiếu output với checker BTC trên các trường hợp biên và test thực; checker nội bộ chưa đủ thay thế.
+- [x] Đối chiếu output với checker công bố trên website: 1000/1000 pass sau điều chỉnh góc hợp lệ (xem `docs/KIEM-TRA-WEBSITE.md`); vẫn cần BTC xác nhận đây là checker chấm chính thức.
 - [ ] Kiểm tra chạy offline và deadline trên môi trường BTC. Budget hiện tại không bảo đảm deadline cứng trong mọi điều kiện.
 - [ ] Hoàn tất rà giấy phép của PackingSolver và mọi dependency được phân phối, cộng với quyền dùng dữ liệu; kiểm kê sơ bộ ở `docs/PHU-THUOC-VA-GIAY-PHEP.md`.
 - [ ] Khai báo trung thực AI và mã bên thứ ba theo mẫu chính thức; thành viên phải hiểu và giải thích được giải pháp.

@@ -25,6 +25,8 @@ Lượt đánh giá commit `af4a35c` đã bị dừng sau khi phát hiện lỗi
 
 Lượt chạy lại `0e01a4a` đã hoàn tất trên 200 test cho mỗi phương pháp; kết quả và giới hạn được ghi trong `docs/KET-QUA-HELDOUT.md`. Tập giữ riêng này đã được xem sau khi chạy.
 
+Ngày 06–07/12/2026, chạy toàn bộ 1000 case công khai bằng engine adaptive, ngân sách 96 giây/case, 8 tiến trình song song trên xiroserver, mỗi nghiệm lưu sau khi qua checker nội bộ. Sau đó đưa từng nghiệm qua checker worker công bố trên website: 529 case bị báo `GAP_VIOLATION` nhưng cả 1010 cặp đều cách nhau ≥ 1,00101 mm khi đo độc lập; sau điều chỉnh góc tối thiểu hợp lệ, 1000/1000 pass checker website và vẫn hợp lệ nội bộ. Chi tiết: `docs/KIEM-TRA-WEBSITE.md`.
+
 ## Kiểm tra mạng
 
 Một lượt phát triển trên xiroserver đã được theo dõi với `strace -f -e trace=network`; không ghi nhận lời gọi hệ thống mạng trong lượt đó. Đây là bằng chứng cho **một lần chạy**, không chứng minh mọi đường thực thi luôn không có mạng. Không tạo được network namespace không đặc quyền trên máy tại thời điểm thử.

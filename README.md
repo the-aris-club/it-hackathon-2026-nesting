@@ -82,7 +82,7 @@ Lượt kiểm tra đầu tiên với 20 test đầu của tập phát triển: 
 
 Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt mục tiêu được đặt là hơn baseline 1 bộ trong mỗi test, với deadline 20 giây/lượt; kết quả nằm ở `results/packing-dev-5.json`. Lượt thử này không tìm số bộ tối đa và không đại diện cho kết quả các test còn lại.
 
-Xem `docs/KET-QUA-SO-BO.md` cho pilot trên xiroserver, `docs/THI-NGHIEM.md` cho giao thức và các tài liệu nháp khác trong `docs/` cho hồ sơ, demo, khai báo và câu hỏi BTC.
+Xem `docs/KET-QUA-SO-BO.md` cho pilot trên xiroserver, `docs/THI-NGHIEM.md` cho giao thức và các tài liệu nháp khác trong `docs/` cho hồ sơ, demo, khai báo và câu hỏi BTC. Tổng hợp toàn bộ việc đã làm, kết quả và sản phẩm: `docs/TONG-HOP.md`.
 
 Kết quả 200 test giữ riêng của commit `0e01a4a` và giới hạn của phép đo nằm trong `docs/KET-QUA-HELDOUT.md`. Bản ghi và báo cáo máy đọc được lưu ở `evidence/`; `nesting.report` kiểm tra tính nhất quán số liệu, không kiểm tra lại hình học do bản ghi không chứa placements.
 
