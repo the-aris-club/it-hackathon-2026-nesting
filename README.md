@@ -1,0 +1,82 @@
+# Phòng thí nghiệm xếp rập
+
+**Chỉ dùng để nghiên cứu trước cuộc thi. Đây không phải bài nộp chính thức.**
+Xác nhận với BTC trước khi dùng lại mã viết trước, dữ liệu, thư viện hoặc kết quả.
+
+## Trạng thái
+
+- Lệnh `solve` dùng **baseline xếp theo khung chữ nhật bao ngoài và hàng**, không xoay. Nó không thể tận dụng các vùng lõm và không bảo đảm tối ưu.
+- Lệnh `pack` dùng PackingSolver để thử một số bộ **được chỉ định**. Bộ chuyển đổi từ chối certificate không đủ bộ hoặc không hợp lệ theo checker nội bộ. Đây chưa phải bộ tự tìm số bộ tối đa; không tìm được nghiệm cũng không chứng minh bất khả thi.
+- Checker nội bộ dùng Shapely cho đa giác và phép tính giải tích cho hình tròn. Nó độc lập với solver, nhưng **không phải checker BTC**, chưa được đối chiếu với checker chính thức và có thể nghiêm ngặt hơn do dung sai.
+- Tìm kiếm bị giới hạn bằng đồng hồ trong solver. **Lệnh `solve` không bảo đảm deadline cứng toàn tiến trình**: đọc input, xác minh và in output nằm ngoài ngân sách tìm kiếm.
+- Batch benchmark giám sát toàn bộ tiến trình bằng timeout; quá hạn được ghi là thất bại. Điều này không chứng minh máy chấm BTC đo thời gian giống vậy.
+- Mã thử nghiệm được hỗ trợ bởi AI; khai báo theo mẫu BTC và kiểm tra giấy phép trước khi sử dụng trong cuộc thi.
+
+## Cài đặt
+
+Yêu cầu Python 3.12 và mạng để cài dependency lần đầu. Sau khi cài, solver và checker không cần mạng.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+```
+
+## Chạy
+
+```sh
+# Input từ file hoặc stdin (-); output là JSON placements trên stdout.
+.venv/bin/python -m nesting solve data/training/train/set_000000.json --seconds 10
+cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --seconds 10
+
+# Kiểm tra một lời giải JSON.
+.venv/bin/python -m nesting validate data/training/train/set_000000.json --solution solution.json
+
+# Một test, có giới hạn thời gian toàn tiến trình bằng subprocess.
+.venv/bin/python -m nesting.batch --limit 120 data/training/train/set_000000.json
+
+# Thử một số bộ cố định với PackingSolver đã build ở local.
+.venv/bin/python -m nesting pack data/training/train/set_000000.json --sets 1 --seconds 20 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
+
+# Kiểm thử và kiểm tra kiểu.
+.venv/bin/python -m pytest
+.venv/bin/python -m mypy nesting
+ruff format --check nesting tests
+ruff check nesting tests
+```
+
+`benchmark` là lệnh nội bộ đo search và kiểm tra trên một input; `nesting.batch` là lớp giám sát deadline. `--seconds` là ngân sách tìm kiếm, **không phải** giới hạn cứng toàn tiến trình. Kết quả không hợp lệ được thay bằng danh sách rỗng ở lệnh `solve`.
+
+PackingSolver đã được build và thử nghiệm trên macOS từ commit trong `PROVENANCE.md`. Một test hình tròn tổng hợp và một test phát triển với mục tiêu một bộ đều tạo được nghiệm hợp lệ theo checker nội bộ. **Chưa đánh giá hiệu quả cạnh tranh hoặc xác nhận tương đương checker BTC.**
+
+Để tái lập build cần CMake >= 3.28, trình biên dịch C++ và mạng để tải dependencies. Cài CMake vào môi trường ảo rồi chạy:
+
+```sh
+git clone https://github.com/fontanf/packingsolver.git vendor/packingsolver
+git -C vendor/packingsolver checkout c3b60a6dfd7f852f2b4bb77f390a4510fd0752d4
+.venv/bin/python -m pip install cmake
+.venv/bin/cmake -S vendor/packingsolver -B vendor/packingsolver-build -DCMAKE_BUILD_TYPE=Release -DPACKINGSOLVER_BUILD_TEST=OFF -DPACKINGSOLVER_USE_CLP=OFF -DPACKINGSOLVER_USE_HIGHS=ON
+.venv/bin/cmake --build vendor/packingsolver-build --target PackingSolver_irregular_main -j 4
+```
+
+Binary được build riêng theo hệ điều hành và kiến trúc; không sao chép binary macOS sang Linux. Lệnh `pack` có thể thất bại nếu solver không xuất certificate hợp lệ. Timeout hiện chưa bao phủ toàn bộ các bước chuyển đổi, kiểm tra và xuất kết quả.
+
+## Dữ liệu và đánh giá
+
+Nguồn: <https://github.com/miqua2308/ITHackathon>, commit `74dc598ba24ae50e4b483cc6d452a932927db66c`. Bản sao dữ liệu được để ngoài git và không được đóng gói vào commit; chưa tìm thấy license trong repository nguồn. Xác nhận quyền sử dụng với BTC.
+
+```sh
+git clone https://github.com/miqua2308/ITHackathon.git data/training
+git -C data/training checkout 74dc598ba24ae50e4b483cc6d452a932927db66c
+```
+
+`data/splits.json` ghi danh sách cố định: 800 test phát triển và 200 test giữ riêng, chia theo SHA-256 tên file. Không dùng tập giữ riêng để điều chỉnh. Tập giữ riêng công khai này **không phải test ẩn của BTC**.
+
+Lượt kiểm tra đầu tiên với 20 test đầu của tập phát triển: 20/20 hợp lệ theo checker nội bộ, không có timeout; số bộ từ 4 đến 17. Kết quả thô trên máy chạy nằm ở `results/baseline-dev-20.json`, không được commit. Chưa có cơ sở so sánh với các đội khác hoặc phương pháp tiên tiến.
+
+## Hạn chế và việc tiếp theo
+
+1. Mở rộng adapter PackingSolver thành bộ tìm kiếm nhiều giá trị số bộ và benchmark so sánh cùng dữ liệu, cùng thời hạn. Không suy ra kết quả từ tài liệu dự án.
+2. Xác minh checker chính thức, giao diện chạy, máy chấm, deadline và quy tắc mã viết trước với BTC.
+3. Đối chiếu checker nội bộ với các trường hợp sát dung sai, sai hình dạng, va chạm và dữ liệu thực tế.
+4. Cải thiện solver, xử lý deadline toàn tiến trình và đánh giá tập giữ riêng sau khi chốt thuật toán.
+5. Đồng bộ và chạy trên homelab khi worker hỗ trợ chạy lệnh; không suy ra kết quả Linux từ Mac.
