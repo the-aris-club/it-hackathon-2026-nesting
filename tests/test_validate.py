@@ -119,3 +119,53 @@ def test_fabric_utilization():
     assert (
         abs(validate(problem, solution).utilization - 3.141592653589793 / 100) < 1e-12
     )
+
+
+def test_requires_micrometre_precision():
+    import math
+
+    vertices = [[0, 0], [2, 0], [0, 1]]
+    problem = {
+        "L": 10,
+        "W": 10,
+        "pieces": [{"id": "a", "quantity": 1, "vertices": vertices}],
+    }
+    angle = math.radians(30)
+    cosine, sine = math.cos(angle), math.sin(angle)
+    exact = [
+        [1 + cosine * x_coord - sine * y_coord, 1 + sine * x_coord + cosine * y_coord]
+        for x_coord, y_coord in vertices
+    ]
+    exact_solution = {"placements": [{"piece_id": "a", "set_id": 0, "vertices": exact}]}
+    assert validate(problem, exact_solution).valid
+    rounded = [[round(x_coord, 3), round(y_coord, 3)] for x_coord, y_coord in exact]
+    rounded_solution = {
+        "placements": [{"piece_id": "a", "set_id": 0, "vertices": rounded}]
+    }
+    assert not validate(problem, rounded_solution).valid
+
+
+def test_gap_tolerance_is_one_micrometre():
+    square = [[0, 0], [10, 0], [10, 10], [0, 10]]
+    problem = {
+        "L": 30,
+        "W": 10,
+        "pieces": [{"id": "a", "quantity": 2, "vertices": square}],
+    }
+
+    def solution(offset):
+        return {
+            "placements": [
+                {"piece_id": "a", "set_id": 0, "vertices": square},
+                {
+                    "piece_id": "a",
+                    "set_id": 0,
+                    "vertices": [
+                        [x_coord + offset, y_coord] for x_coord, y_coord in square
+                    ],
+                },
+            ]
+        }
+
+    assert not validate(problem, solution(10.999998)).valid
+    assert validate(problem, solution(11.0000005)).valid

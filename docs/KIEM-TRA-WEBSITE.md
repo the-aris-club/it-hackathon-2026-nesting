@@ -1,6 +1,6 @@
 # Kiểm tra giao diện website được dẫn trong đề
 
-Ngày 06/12/2026, thử tại <https://it-hackathon-2026.vercel.app/>. **Chưa có xác nhận của BTC rằng đây là checker dùng để chấm chính thức.** Không nhấn nút “Nộp” và không gửi hồ sơ.
+Ngày 06/12/2026, thử tại <https://it-hackathon-2026.vercel.app/>. Đề nói checker được công bố trên website cuộc thi, nhưng **chưa có xác nhận của BTC rằng giao diện này được dùng để chấm chính thức**. Không nhấn nút “Nộp” và không gửi hồ sơ.
 
 ## Kết quả quan sát
 
@@ -18,6 +18,20 @@ Có thể tạo lại tệp baseline trên máy đã cài dependency bằng lệ
 Kiểm tra tĩnh bundle [index-DDIBCydP.js](https://it-hackathon-2026.vercel.app/assets/index-DDIBCydP.js), SHA-256 `db342bf2d90610ffe57d47591fff0f12cb1dba50479ca769f1dbf14a537bb338`, cho thấy nhánh khôi phục góc từ `vertices` thử các góc 0°, 90°, 180°, 270°; còn một nhánh khác đọc các trường `rotation`, `x`, `y`. Bundle cũng đặt giới hạn 400 mảnh cho giao diện. Đây là quan sát về **một phiên bản giao diện**, không phải xác nhận về checker chấm bài.
 
 **Không kết luận nghiệm 30 bộ sai chỉ từ thông báo nạp thất bại.** Đề cho phép xoay bất kỳ và quy định output bằng các đỉnh, trong khi giao diện có thể có giới hạn nhập riêng. Cần hỏi BTC cách nộp và checker chính thức.
+
+## Chạy trực tiếp checker công bố
+
+Giao diện có giới hạn nhập riêng (400 mảnh, và nhánh khôi phục góc từ `vertices` chỉ thử 0/90/180/270°), nên thử qua giao diện không đủ kết luận về nghiệm. Checker mà trang chạy nằm trong worker công khai `/assets/layoutAnalysis.worker-ClhI_8TV.js` (SHA-256 `707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2`). Chạy chính mã worker đó trong Node với dữ liệu đầu vào của đề (không sửa mã checker) cho kết quả:
+
+| Nghiệm | Số mảnh | Kết quả checker của trang |
+|---|---:|---|
+| Baseline trên `set_000000.json` | 204 | Hợp lệ, 17 bộ |
+| 30 bộ trên `set_000000.json` | 360 | Hợp lệ, 30 bộ |
+| 26 bộ trên `set_000002.json` | 676 | Hợp lệ, 26 bộ |
+
+Như vậy checker chấp nhận cả nghiệm có 676 mảnh và góc xoay tự do; lỗi trước đó là của đường nhập liệu giao diện. WA tính lại khớp checker nội bộ: 4.734.218,715235 cho baseline; 1.472.150,673945 cho 30 bộ; 1.709.294,045390 cho 26 bộ.
+
+Cách chạy lại: dùng `F(problem, rotation, x, y)` của worker, trong đó tâm đa giác đặt tại `(x + bán kính, y + bán kính)`; chuyển mỗi placement thành mục `{uid, kit: set_id, piece: piece_id, rot, x, y}` với `rot` là góc khớp tốt nhất theo bình phương tối thiểu và `(x,y)` suy từ tâm đa giác đã nộp. Đa giác dùng để kiểm tra là bản dựng lại chính xác từ đa giác gốc, đúng như đề mô tả. Vì đây là mã minified của trang, không chép nó vào repo; chỉ đối chiếu URL và SHA-256 ở trên.
 
 ## Video
 

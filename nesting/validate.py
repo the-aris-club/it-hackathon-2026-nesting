@@ -32,43 +32,47 @@ def _point(value: Any) -> tuple[float, float]:
     return float(value[0]), float(value[1])
 
 
-def _rigid(original: list[Any], placed: list[Any]) -> bool:
+def _matched(
+    original: list[Any], placed: list[Any]
+) -> list[tuple[float, float]] | None:
+    """Reconstruct the exact rigid copy the checker would compare against.
+
+    Follows the problem statement: best-fit rotation from corresponding
+    vertices, then every submitted vertex must lie within EPS of the copy.
+    """
     if len(original) != len(placed) or len(original) < 3:
-        return False
+        return None
     src = [_point(entry) for entry in original]
     dst = [_point(entry) for entry in placed]
-    anchor = max(
-        range(1, len(src)),
-        key=lambda index: hypot(src[index][0] - src[0][0], src[index][1] - src[0][1]),
-    )
-    src_dx, src_dy = src[anchor][0] - src[0][0], src[anchor][1] - src[0][1]
-    dst_dx, dst_dy = dst[anchor][0] - dst[0][0], dst[anchor][1] - dst[0][1]
-    length = hypot(src_dx, src_dy)
-    placed_length = hypot(dst_dx, dst_dy)
-    if length <= EPS or placed_length <= EPS or abs(placed_length - length) > EPS:
-        return False
-    cosine, sine = (
-        (src_dx * dst_dx + src_dy * dst_dy) / (length * placed_length),
-        (src_dx * dst_dy - src_dy * dst_dx) / (length * placed_length),
-    )
-    return all(
-        hypot(
-            dst[index][0]
-            - (
-                dst[0][0]
-                + cosine * (x_coord - src[0][0])
-                - sine * (y_coord - src[0][1])
-            ),
-            dst[index][1]
-            - (
-                dst[0][1]
-                + sine * (x_coord - src[0][0])
-                + cosine * (y_coord - src[0][1])
-            ),
+    src_x = sum(point[0] for point in src) / len(src)
+    src_y = sum(point[1] for point in src) / len(src)
+    dst_x = sum(point[0] for point in dst) / len(dst)
+    dst_y = sum(point[1] for point in dst) / len(dst)
+    real = imaginary = 0.0
+    for (x_coord, y_coord), (placed_x, placed_y) in zip(src, dst, strict=True):
+        source_x, source_y = x_coord - src_x, y_coord - src_y
+        target_x, target_y = placed_x - dst_x, placed_y - dst_y
+        real += target_x * source_x + target_y * source_y
+        imaginary += target_y * source_x - target_x * source_y
+    if real == 0.0 and imaginary == 0.0:
+        return None
+    length = hypot(real, imaginary)
+    cosine, sine = real / length, imaginary / length
+    matched = [
+        (
+            dst_x + cosine * (x_coord - src_x) - sine * (y_coord - src_y),
+            dst_y + sine * (x_coord - src_x) + cosine * (y_coord - src_y),
         )
-        <= EPS
-        for index, (x_coord, y_coord) in enumerate(src)
-    )
+        for x_coord, y_coord in src
+    ]
+    if any(
+        hypot(matched_x - placed_x, matched_y - placed_y) > EPS
+        for (matched_x, matched_y), (placed_x, placed_y) in zip(
+            matched, dst, strict=True
+        )
+    ):
+        return None
+    return matched
 
 
 def validate(problem: dict[str, Any], solution: dict[str, Any]) -> Result:
@@ -97,9 +101,10 @@ def validate(problem: dict[str, Any], solution: dict[str, Any]) -> Result:
                     raise ValueError("circle outside fabric")
                 shape: Any = Point(x_coord, y_coord)
             else:
-                if not _rigid(piece["vertices"], placed["vertices"]):
+                matched = _matched(piece["vertices"], placed["vertices"])
+                if matched is None:
                     raise ValueError("invalid polygon transformation")
-                shape = Polygon([_point(entry) for entry in placed["vertices"]])
+                shape = Polygon(matched)
                 if not shape.is_valid:
                     raise ValueError("invalid polygon")
                 minx, miny, maxx, maxy = shape.bounds
