@@ -17,6 +17,8 @@ Thể lệ mô tả tối đa 12 slide, 5 phút thuyết trình, 3 phút hỏi �
 
 0:00–0:25 giới thiệu đề; 0:25–1:10 nhập dữ liệu; 1:10–2:10 chạy solver và kiểm tra kết quả; 2:10–2:40 giải thích kết quả; 2:40–3:00 nêu giới hạn và AI. Dùng bản ghi thật, không dựng kết quả hoặc gọi checker nội bộ là checker chính thức.
 
+Đã tạo `results/demo-nhap-0e01a4a.mp4` dài 35 giây: video tĩnh không lời, có hình xếp từ nghiệm thực trên test phát triển. **Đây chỉ là bản nháp minh họa**, không phải video thao tác chương trình hoặc bản cuối để nộp. Cần bổ sung bản ghi demo thật, thuyết minh, thông tin đội và kết quả đã xác minh.
+
 ## Câu hỏi phản biện
 
 - **Có chứng minh tối ưu không?** Không, trừ khi nghiệm chạm một cận trên hợp lệ hoặc có chứng chỉ độc lập.
