@@ -33,6 +33,19 @@ Như vậy checker chấp nhận cả nghiệm có 676 mảnh và góc xoay tự
 
 Cách chạy lại: dùng `F(problem, rotation, x, y)` của worker, trong đó tâm đa giác đặt tại `(x + bán kính, y + bán kính)`; chuyển mỗi placement thành mục `{uid, kit: set_id, piece: piece_id, rot, x, y}` với `rot` là góc khớp tốt nhất theo bình phương tối thiểu và `(x,y)` suy từ tâm đa giác đã nộp. Đa giác dùng để kiểm tra là bản dựng lại chính xác từ đa giác gốc, đúng như đề mô tả. Vì đây là mã minified của trang, không chép nó vào repo; chỉ đối chiếu URL và SHA-256 ở trên.
 
+### Đối chiếu toàn bộ 200 case giữ riêng
+
+Một lượt chạy lại 200 case giữ riêng bằng engine adaptive, ngân sách 96 giây/case, 6 tiến trình song song trên xiroserver; mỗi nghiệm đã qua checker nội bộ trước khi lưu. Đưa từng nghiệm vào checker của trang:
+
+- **200/200** nghiệm hợp lệ theo checker nội bộ.
+- **101/200** nghiệm bị trang báo `GAP_VIOLATION` (chỉ lỗi này), tổng cộng **173 cặp** mảnh.
+- Đo độc lập 173 cặp bằng khoảng cách đa giác: nhỏ nhất **1,00106 mm**, lớn nhất 12,11768 mm; **không cặp nào dưới 1 mm**. Cả 101 trường hợp là dương tính giả.
+- Nguyên nhân quan sát được: hàm kiểm tra giao cạnh coi hai đoạn gần song song là trùng nhau khi |tích chéo| ≤ 1e-12, rồi kiểm tra hộp bao; hai cạnh song song cách nhau vài mm mà hình chiếu chồng nhau vẫn bị coi là giao.
+
+Để đối chiếu tiếp, mỗi mảnh được xoay thêm `δ = 1e-6·(2·((i·0,6180339887) mod 1) − 1)` rad quanh tâm và dời tối thiểu để vẫn nằm trong tấm vải. Đây vẫn là phép biến đổi cứng hợp lệ, dịch chuyển tối đa dưới 0,0006 mm. Kết quả: **200/200 pass checker của trang**, đồng thời **200/200 vẫn hợp lệ theo checker nội bộ**. Phép chỉnh này không che một vi phạm thật: mọi cặp bị báo đã được đo lại trước khi chỉnh, và biên sau chỉnh vẫn lớn hơn 1 mm trừ tối đa 0,0006 mm.
+
+Giới hạn: checker của trang chưa được BTC xác nhận là bản chấm chính thức. Kết quả chứng minh output hợp lệ theo mã checker công bố, không chứng minh điểm hay thứ hạng của cuộc thi.
+
 ## Video
 
 `deliverables/Demo-website-baseline-khong-loi.mp4` ghi thao tác nạp bố trí baseline vào giao diện và mở bảng 0 vi phạm. `deliverables/Demo-nghien-cuu-khong-loi.mp4` ghép phần mở/kết nháp với đoạn ghi này, dài khoảng 62,5 giây. Cả hai không có lời và không chứng minh website là checker chính thức; cần đội thuyết minh và hoàn thiện trước khi cân nhắc nộp.

@@ -17,6 +17,7 @@ Kính gửi Ban Tổ chức,
 8. Mẫu đăng ký có yêu cầu thông tin CCCD/tài khoản ngân hàng, trong khi thể lệ nói thông tin chi trả được thu từ người đạt giải. Có thể để trống các trường này khi đăng ký không?
 9. Xác nhận quyền sử dụng tập huấn luyện công khai, số đội được vào chung kết và số lần commit bắt buộc.
 10. Giao diện website đang đổi mã mảnh khi xuất, giới hạn 400 mảnh và từ chối nạp một tệp chỉ có `vertices` với góc xoay tự do. Đây có phải giới hạn riêng của giao diện? Checker chính thức có chấp nhận output đúng schema đề và góc bất kỳ không? Chi tiết tái hiện: `docs/KIEM-TRA-WEBSITE.md`.
+11. Khi chạy worker checker công bố trên website, một số cặp mảnh cách nhau thực tế hơn 1 mm vẫn bị báo `GAP_VIOLATION`, dường như do hai cạnh gần song song bị xử lý như trùng nhau với ngưỡng tích chéo tuyệt đối 1e-12. BTC có thể kiểm tra lại phép kiểm tra giao cạnh này và cho biết bản checker dùng chấm điểm chính thức có cùng mã không? Ví dụ: `set_000100.json`, cặp placement 112–113, khoảng cách đo độc lập khoảng 2,34 mm.
 
 Chúng em xin cảm ơn BTC.
 

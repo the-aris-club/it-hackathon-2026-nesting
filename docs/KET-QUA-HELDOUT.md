@@ -37,7 +37,7 @@ Các file `evidence/heldout-{baseline,adaptive}-0e01a4a.jsonl` là bản sao 200
 
 Bản ghi **không lưu placements của từng test**, nên báo cáo này không thể kiểm chứng độc lập hình học của cả 200 nghiệm. Một lượt chạy lại riêng trên test `set_000002.json` cho 26 bộ và được checker nội bộ chấp nhận; kết quả khớp số bộ và WA đã ghi cho test đó. Đây không chứng minh tất cả các nghiệm khác hợp lệ theo checker BTC.
 
-Đã thử thêm website được đề dẫn với một nghiệm baseline phát triển; giao diện báo 0 vi phạm, nhưng từ chối nạp một nghiệm góc xoay tự do và có cách đổi ID riêng. Xem `docs/KIEM-TRA-WEBSITE.md`. Chưa xác nhận website là checker chấm chính thức.
+Đã đối chiếu thêm với checker công bố trên website cuộc thi, chạy trực tiếp mã worker thay vì qua giao diện: một lượt chạy lại 200 case cho 200/200 nghiệm hợp lệ theo checker nội bộ; checker của trang báo lỗi khoảng cách trên 101 nghiệm nhưng đo độc lập 173 cặp bị báo đều cách nhau ≥ 1,00106 mm, tức dương tính giả. Sau một điều chỉnh góc cực nhỏ vẫn là phép biến đổi cứng, 200/200 pass checker của trang. Xem `docs/KIEM-TRA-WEBSITE.md`. Chưa xác nhận website là checker chấm chính thức.
 
 ## Giới hạn
 
