@@ -8,6 +8,7 @@ Manifest `data/splits.json` cố định 800 test phát triển và 200 test gi�
 
 - Chạy baseline và adaptive trên cùng máy, cùng danh sách, mỗi test có deadline giám sát 120 giây.
 - Ghi JSONL một dòng sau mỗi test: hợp lệ, số bộ, WA, tỷ lệ sử dụng, thời gian, timeout, thuật toán và commit.
+- Khi lỗi hoặc timeout, ghi số bộ 0 và WA bằng diện tích tấm vải; vẫn giữ trường lỗi/timeout để phân biệt với nghiệm rỗng hợp lệ.
 - Chạy hai lượt tuần tự để tránh chúng cạnh tranh CPU với nhau. Không suy luận nghiệm tối ưu từ việc thuật toán thất bại.
 - Ghi phiên bản binary PackingSolver và thư viện đã dùng. So sánh với checker nội bộ; chỉ gọi là hợp lệ chính thức sau khi được checker BTC xác nhận.
 
@@ -19,6 +20,8 @@ Ví dụ trên xiroserver, sau khi tạo thư mục `results` và chọn tên fi
 ```
 
 Lệnh không ghi đè file kết quả. Kết quả được flush theo từng test nhưng chưa hỗ trợ tiếp tục một lần chạy bị gián đoạn. Công cụ benchmark chưa thay thế quy trình đo của BTC và không kiểm soát được tải của những dịch vụ khác trên cùng máy.
+
+Lượt đánh giá commit `af4a35c` đã bị dừng sau khi phát hiện lỗi dọn tiến trình và checkpoint. Không dùng kết quả của lượt bị dừng để kết luận về phiên bản đã sửa; chạy lại với commit mới và tên file mới.
 
 ## Kiểm tra mạng
 

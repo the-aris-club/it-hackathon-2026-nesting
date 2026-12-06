@@ -21,7 +21,9 @@ def _size(piece: dict[str, Any]) -> tuple[float, float, float, float]:
     )
 
 
-def solve(problem: dict[str, Any], seconds: float = 10.0) -> dict[str, Any]:
+def solve(
+    problem: dict[str, Any], seconds: float = 10.0, max_sets: int | None = None
+) -> dict[str, Any]:
     end = monotonic() + max(0.0, seconds)
     # Each shelf stores y, height and the next available x coordinate.
     shelves: list[list[float]] = []
@@ -73,4 +75,6 @@ def solve(problem: dict[str, Any], seconds: float = 10.0) -> dict[str, Any]:
         output.extend(group)
         shelves = trial
         set_id += 1
+        if max_sets is not None and set_id >= max_sets:
+            break
     return {"placements": output}

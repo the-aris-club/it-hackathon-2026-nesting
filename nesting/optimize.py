@@ -2,7 +2,6 @@
 
 import json
 import os
-import signal
 import subprocess
 import sys
 from contextlib import suppress
@@ -42,14 +41,17 @@ def optimize(problem: dict[str, Any], binary: str, seconds: float) -> dict[str, 
             ],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            start_new_session=True,
         )
         try:
             process.wait(timeout=budget)
         except subprocess.TimeoutExpired:
             with suppress(ProcessLookupError):
-                os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
+                process.terminate()
+            try:
+                process.wait(timeout=min(0.5, seconds * 0.1))
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
         if output_path.is_file():
             return json.loads(output_path.read_text(encoding="utf-8"))
         return {"placements": []}

@@ -34,9 +34,19 @@ def main() -> None:
         raise ValueError("a manifest input is missing")
     with Path(args.output).open("x", encoding="utf-8") as output:
         for name in names:
+            input_path = data_dir / name
             result = run_case(
-                str(data_dir / name), args.limit, args.engine, args.binary, args.sets
+                str(input_path), args.limit, args.engine, args.binary, args.sets
             )
+            if not result["valid"]:
+                problem = json.loads(input_path.read_text(encoding="utf-8"))
+                result.update(
+                    {
+                        "sets": 0,
+                        "waste": problem["L"] * problem["W"],
+                        "utilization": 0.0,
+                    }
+                )
             result.update(
                 {
                     "split": args.split,

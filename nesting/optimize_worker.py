@@ -2,6 +2,7 @@
 
 import json
 import math
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -23,10 +24,15 @@ def checkpoint(path: Path, solution: dict[str, Any]) -> None:
 
 def search(problem: dict[str, Any], binary: str, seconds: float, path: Path) -> None:
     deadline = monotonic() + seconds
+    first = solve(problem, min(1.0, seconds / 5), max_sets=1)
+    first_result = validate(problem, first)
+    lower = first_result.sets if first_result.valid else 0
+    checkpoint(path, first if first_result.valid else {"placements": []})
     baseline = solve(problem, min(1.0, seconds / 5))
     result = validate(problem, baseline)
-    lower = result.sets if result.valid else 0
-    checkpoint(path, baseline if result.valid else {"placements": []})
+    if result.valid and result.sets > lower:
+        lower = result.sets
+        checkpoint(path, baseline)
     set_area = sum(
         piece["quantity"]
         * (
@@ -39,6 +45,7 @@ def search(problem: dict[str, Any], binary: str, seconds: float, path: Path) -> 
     if set_area <= 0:
         return
     piece_count = sum(piece["quantity"] for piece in problem["pieces"])
+    # ponytail: cap candidates at 2,000 pieces until validation has bounded memory and runtime.
     upper = min(math.floor(problem["L"] * problem["W"] / set_area), 2000 // piece_count)
     while lower < upper and deadline - monotonic() > 0.2:
         target = (lower + upper + 1) // 2
@@ -65,7 +72,12 @@ def search(problem: dict[str, Any], binary: str, seconds: float, path: Path) -> 
             upper = target - 1
 
 
+def stop_search(signum: int, frame: Any) -> None:
+    raise SystemExit(1)
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, stop_search)
     input_path, output_path, binary, seconds = sys.argv[1:]
     search(
         json.loads(Path(input_path).read_text(encoding="utf-8")),

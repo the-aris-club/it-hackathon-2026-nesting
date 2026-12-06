@@ -1,4 +1,6 @@
 import json
+import os
+import signal
 import subprocess
 import sys
 
@@ -247,3 +249,115 @@ def test_evaluate_writes_each_record(tmp_path):
     assert len(records) == 1
     assert records[0]["valid"] is True
     assert records[0]["split"] == "development"
+
+
+def test_early_checkpoint_for_many_pieces(tmp_path):
+    problem = {
+        "L": 6000,
+        "W": 1500,
+        "pieces": [{"id": "a", "quantity": 1, "radius": 1}],
+    }
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(problem))
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting",
+            "optimize",
+            str(path),
+            "--binary",
+            "/usr/bin/true",
+            "--seconds",
+            "2",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=4,
+    )
+    result = validate(problem, json.loads(run.stdout))
+    assert result.valid
+    assert result.sets >= 1
+
+
+def test_batch_timeout_kills_solver(tmp_path):
+    problem = {"L": 5, "W": 2, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(problem))
+    marker = tmp_path / "pid.json"
+    binary = tmp_path / "stopped_solver"
+    binary.write_text(
+        "#!/usr/bin/env python3\nimport os, signal, json\n"
+        f"json.dump([os.getpid(),os.getpgrp()],open({str(marker)!r},'w'))\n"
+        "os.killpg(os.getpgrp(),signal.SIGSTOP)\n"
+    )
+    binary.chmod(0o755)
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting.batch",
+            "--limit",
+            "2",
+            "--engine",
+            "adaptive",
+            "--binary",
+            str(binary),
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=5,
+    )
+    assert json.loads(run.stdout)[0]["timed_out"] is True
+    assert marker.exists()
+    pid, group = json.loads(marker.read_text())
+    status = subprocess.run(
+        ["ps", "-o", "stat=", "-p", str(pid)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    try:
+        assert not status.stdout.strip() or status.stdout.strip().startswith("Z")
+    finally:
+        if status.stdout.strip() and not status.stdout.strip().startswith("Z"):
+            os.killpg(group, signal.SIGKILL)
+
+
+def test_evaluate_scores_failed_case(tmp_path):
+    problem = {"L": 10, "W": 10, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    (tmp_path / "case.json").write_text(json.dumps(problem))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"development": ["case.json"], "held_out": []}))
+    output = tmp_path / "records.jsonl"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting.evaluate",
+            "--manifest",
+            str(manifest),
+            "--data",
+            str(tmp_path),
+            "--split",
+            "development",
+            "--output",
+            str(output),
+            "--limit",
+            "2",
+            "--engine",
+            "packing",
+            "--binary",
+            "/usr/bin/false",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    record = json.loads(output.read_text())
+    assert not record["valid"]
+    assert record["sets"] == 0
+    assert record["waste"] == 100
