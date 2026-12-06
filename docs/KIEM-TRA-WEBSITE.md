@@ -42,7 +42,7 @@ Một lượt chạy lại 200 case giữ riêng bằng engine adaptive, ngân s
 - Đo độc lập 173 cặp bằng khoảng cách đa giác: nhỏ nhất **1,00106 mm**, lớn nhất 12,11768 mm; **không cặp nào dưới 1 mm**. Cả 101 trường hợp là dương tính giả.
 - Nguyên nhân quan sát được: hàm kiểm tra giao cạnh coi hai đoạn gần song song là trùng nhau khi |tích chéo| ≤ 1e-12, rồi kiểm tra hộp bao; hai cạnh song song cách nhau vài mm mà hình chiếu chồng nhau vẫn bị coi là giao.
 
-Để đối chiếu tiếp, mỗi mảnh được xoay thêm `δ = 1e-6·(2·((i·0,6180339887) mod 1) − 1)` rad quanh tâm và dời tối thiểu để vẫn nằm trong tấm vải. Đây vẫn là phép biến đổi cứng hợp lệ, dịch chuyển tối đa dưới 0,0006 mm. Kết quả: **200/200 pass checker của trang**, đồng thời **200/200 vẫn hợp lệ theo checker nội bộ**. Phép chỉnh này không che một vi phạm thật: mọi cặp bị báo đã được đo lại trước khi chỉnh, và biên sau chỉnh vẫn lớn hơn 1 mm trừ tối đa 0,0006 mm.
+Để đối chiếu tiếp, mỗi mảnh được xoay thêm `δ = 1e-6·(2·((i·0,6180339887) mod 1) − 1)` rad quanh tâm và dời tối thiểu để vẫn nằm trong tấm vải; việc này do `nesting/nudge.py` thực hiện và được kiểm thử tự động. Chạy lại: `.venv/bin/python -m nesting.nudge input.json solution.json output.json`. Đây vẫn là phép biến đổi cứng hợp lệ, dịch chuyển tối đa dưới 0,0006 mm. Kết quả: **200/200 pass checker của trang**, đồng thời **200/200 vẫn hợp lệ theo checker nội bộ**. Phép chỉnh này không che một vi phạm thật: mọi cặp bị báo đã được đo lại trước khi chỉnh, và biên sau chỉnh vẫn lớn hơn 1 mm trừ tối đa 0,0006 mm.
 
 Giới hạn: checker của trang chưa được BTC xác nhận là bản chấm chính thức. Kết quả chứng minh output hợp lệ theo mã checker công bố, không chứng minh điểm hay thứ hạng của cuộc thi.
 
