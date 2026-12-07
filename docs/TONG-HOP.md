@@ -71,7 +71,7 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - `docs/DE-XUAT-DU-THI.md`: đề xuất đề tài.
 - `docs/DEMO-VA-PHAN-BIEN.md`: kịch bản demo và phản biện.
 - `docs/KHAI-BAO-AI.md`, `docs/PHU-THUOC-VA-GIAY-PHEP.md`, `PROVENANCE.md`.
-- `deliverables/`: `Thuyet-minh-Ban-nhap.docx`, `IT-Hackathon-Ban-nhap.pptx`, hai video demo nháp không lời.
+- `deliverables/`: `Thuyet-minh-Ban-nhap.docx`, `IT-Hackathon-Ban-nhap.pptx`. Phần video/demo do người khác phụ trách và đã được gỡ khỏi repo.
 
 ## 7. Commit chính
 

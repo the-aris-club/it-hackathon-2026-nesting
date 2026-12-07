@@ -90,7 +90,7 @@ Kết quả 200 test giữ riêng của commit `0e01a4a` và giới hạn của 
 .venv/bin/python -m nesting.report --manifest data/splits.json --data data/training/train --baseline evidence/heldout-baseline-0e01a4a.jsonl --adaptive evidence/heldout-adaptive-0e01a4a.jsonl
 ```
 
-Thuyết minh nháp (chưa điền trực tiếp mẫu BTC): `deliverables/Thuyet-minh-Ban-nhap.docx`; slide nháp có ghi chú: `deliverables/IT-Hackathon-Ban-nhap.pptx`; video ghép thao tác website không lời: `deliverables/Demo-nghien-cuu-khong-loi.mp4`. Xem `docs/KIEM-TRA-WEBSITE.md` để biết vì sao giao diện website chưa được coi là checker chính thức. Danh sách việc chưa thể hoàn thành thay đội/BTC: `docs/CHECKLIST-NOP.md`.
+Thuyết minh nháp (chưa điền trực tiếp mẫu BTC): `deliverables/Thuyet-minh-Ban-nhap.docx`; slide nháp có ghi chú: `deliverables/IT-Hackathon-Ban-nhap.pptx`. Xem `docs/KIEM-TRA-WEBSITE.md` để biết vì sao giao diện website chưa được coi là checker chính thức. Danh sách việc chưa thể hoàn thành thay đội/BTC: `docs/CHECKLIST-NOP.md`.
 
 ## Hạn chế và việc tiếp theo
 
