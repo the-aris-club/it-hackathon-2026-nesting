@@ -51,7 +51,8 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - **Không có bằng chứng tối ưu.** Muốn biết dư địa thật cần một cận dưới chặt hơn hoặc so sánh với phương pháp mạnh khác; tăng thời gian đơn thuần không cải thiện.
 - Thử thêm chiến lược **polish**: sau binary search, dùng ngân sách còn lại thử lại mục tiêu `n+1` với tối đa 60 giây/lần thay vì 20 giây: **0/10 case cải thiện**. Mã thử nghiệm đã được gỡ; kết quả âm được giữ làm bằng chứng.
 - Thử chiến lược **descending**: khởi tạo cao hơn nghiệm đã biết 30% rồi đi xuống theo frontier thay vì chia đôi: **0/10 case cải thiện**, số bộ giống hệt trên cả 10 case.
-- Bằng chứng: `evidence/optimization-round-150s.json`, `evidence/optimization-round-polish.json`, `evidence/optimization-round-descending.json`; nghiệm tương ứng trong `results/solutions-*` (gitignored).
+- Đã tính một cận trên chặt hơn có cơ sở toán học: mỗi mảnh phình thêm bán kính 0,5 mm; vì các mảnh cách nhau ≥ 1 mm nên các phần phình có phần trong rời nhau và nằm trong tấm vải nới 0,5 mm, suy ra `n × diện tích phình của một bộ ≤ L×W + L + W + π/4`. Kết quả: cận chỉ giảm tối đa **1 bộ** (trung vị 0) so với cận diện tích trên 1000 case; đạt trung bình **79,2%** cận mới, 0/1000 case chạm cận.
+- Bằng chứng: `evidence/optimization-round-150s.json`, `evidence/optimization-round-polish.json`, `evidence/optimization-round-descending.json`, `evidence/upper-bound-inflated.json`; nghiệm tương ứng trong `results/solutions-*` (gitignored).
 
 ## 5. Sản phẩm mã nguồn
 
