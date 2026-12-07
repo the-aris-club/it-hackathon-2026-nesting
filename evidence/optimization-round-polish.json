@@ -1,0 +1,75 @@
+{
+  "experiment": "fixed 10-case development subset: polish retry at the frontier with leftover budget",
+  "machine": "xiroserver",
+  "workers": 6,
+  "per_attempt_cap_seconds": {
+    "binary_search": 20,
+    "polish": 60
+  },
+  "improved": 0,
+  "worse": 0,
+  "same": 10,
+  "rows": [
+    {
+      "case": "set_000000.json",
+      "sets_96s": 28,
+      "sets_polish": 28,
+      "delta": 0
+    },
+    {
+      "case": "set_000001.json",
+      "sets_96s": 22,
+      "sets_polish": 22,
+      "delta": 0
+    },
+    {
+      "case": "set_000003.json",
+      "sets_96s": 16,
+      "sets_polish": 16,
+      "delta": 0
+    },
+    {
+      "case": "set_000004.json",
+      "sets_96s": 13,
+      "sets_polish": 13,
+      "delta": 0
+    },
+    {
+      "case": "set_000005.json",
+      "sets_96s": 20,
+      "sets_polish": 20,
+      "delta": 0
+    },
+    {
+      "case": "set_000006.json",
+      "sets_96s": 15,
+      "sets_polish": 15,
+      "delta": 0
+    },
+    {
+      "case": "set_000007.json",
+      "sets_96s": 14,
+      "sets_polish": 14,
+      "delta": 0
+    },
+    {
+      "case": "set_000009.json",
+      "sets_96s": 25,
+      "sets_polish": 25,
+      "delta": 0
+    },
+    {
+      "case": "set_000010.json",
+      "sets_96s": 21,
+      "sets_polish": 21,
+      "delta": 0
+    },
+    {
+      "case": "set_000011.json",
+      "sets_96s": 9,
+      "sets_polish": 9,
+      "delta": 0
+    }
+  ],
+  "conclusion": "no improvement; the current target search is saturated on this subset"
+}

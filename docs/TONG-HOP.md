@@ -49,7 +49,8 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - Chạy lại cùng engine với ngân sách **150 giây/case** thay vì 96 giây: **0/10 case cải thiện**, 10/10 giữ nguyên số bộ. Nhiều thời gian hơn không giúp gì trên tập này, dấu hiệu chiến lược tìm kiếm hiện tại đã bão hòa.
 - So với cận trên diện tích: đạt 75–82% cận (trung bình 78,5%). Cận bao lồi chỉ mang tính tham khảo vì bao lồi của các mảnh khác nhau có thể chồng nhau; chỉ cận diện tích là chặt về mặt toán học.
 - **Không có bằng chứng tối ưu.** Muốn biết dư địa thật cần một cận dưới chặt hơn hoặc so sánh với phương pháp mạnh khác; tăng thời gian đơn thuần không cải thiện.
-- Bằng chứng: `evidence/optimization-round-150s.json`; nghiệm 150 giây: `results/solutions-150s/` (gitignored).
+- Thử thêm chiến lược **polish**: sau binary search, dùng ngân sách còn lại thử lại mục tiêu `n+1` với tối đa 60 giây/lần thay vì 20 giây: **0/10 case cải thiện**. Mã thử nghiệm đã được gỡ; kết quả âm được giữ làm bằng chứng.
+- Bằng chứng: `evidence/optimization-round-150s.json`, `evidence/optimization-round-polish.json`; nghiệm tương ứng: `results/solutions-150s/`, `results/solutions-polish/` (gitignored).
 
 ## 5. Sản phẩm mã nguồn
 
