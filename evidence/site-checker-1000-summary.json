@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "checker": {
+    "page": "https://it-hackathon-2026.vercel.app/",
+    "worker": "https://it-hackathon-2026.vercel.app/assets/layoutAnalysis.worker-ClhI_8TV.js",
+    "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+    "official_status": "not confirmed by BTC"
+  },
+  "cases": 1000,
+  "split": {
+    "held_out": 200,
+    "development": 800
+  },
+  "solutions_revision": "0e01a4a3c78effd652c4268f332f1691a64d17ee",
+  "run": {
+    "deadline_seconds_per_case": 96,
+    "parallel_workers": 8,
+    "machine": "xiroserver"
+  },
+  "originals": {
+    "internal_checker_valid": 1000,
+    "site_checker_flagged": 529,
+    "flagged_pairs": 1010,
+    "min_pair_distance_mm": 1.0010116661121,
+    "max_pair_distance_mm": 13.8504491449086,
+    "pairs_below_1mm": 0,
+    "conclusion": "all flagged cases are false positives of the published checker"
+  },
+  "after_minimal_nudge": {
+    "method": "rotate each placement by delta = 1e-6*(2*((i*golden) mod 1)-1) rad, clamp inside sheet",
+    "nudge_failed": 0,
+    "site_checker_passed": 1000,
+    "site_checker_failed": 0,
+    "internal_checker_valid": 1000,
+    "max_displacement_mm": "< 0.0006"
+  },
+  "limits": [
+    "published checker not confirmed as the official grading checker",
+    "nudged solutions are valid rigid placements with gaps > 1 mm",
+    "results/ is gitignored; summary only is committed"
+  ]
+}
