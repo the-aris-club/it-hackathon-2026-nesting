@@ -1,0 +1,71 @@
+{
+  "experiment": "fixed 10-case development subset: descending frontier strategy instead of binary search",
+  "machine": "xiroserver",
+  "workers": 6,
+  "improved": 0,
+  "worse": 0,
+  "same": 10,
+  "rows": [
+    {
+      "case": "set_000000.json",
+      "sets_96s_binary": 28,
+      "sets_descending": 28,
+      "delta": 0
+    },
+    {
+      "case": "set_000001.json",
+      "sets_96s_binary": 22,
+      "sets_descending": 22,
+      "delta": 0
+    },
+    {
+      "case": "set_000003.json",
+      "sets_96s_binary": 16,
+      "sets_descending": 16,
+      "delta": 0
+    },
+    {
+      "case": "set_000004.json",
+      "sets_96s_binary": 13,
+      "sets_descending": 13,
+      "delta": 0
+    },
+    {
+      "case": "set_000005.json",
+      "sets_96s_binary": 20,
+      "sets_descending": 20,
+      "delta": 0
+    },
+    {
+      "case": "set_000006.json",
+      "sets_96s_binary": 15,
+      "sets_descending": 15,
+      "delta": 0
+    },
+    {
+      "case": "set_000007.json",
+      "sets_96s_binary": 14,
+      "sets_descending": 14,
+      "delta": 0
+    },
+    {
+      "case": "set_000009.json",
+      "sets_96s_binary": 25,
+      "sets_descending": 25,
+      "delta": 0
+    },
+    {
+      "case": "set_000010.json",
+      "sets_96s_binary": 21,
+      "sets_descending": 21,
+      "delta": 0
+    },
+    {
+      "case": "set_000011.json",
+      "sets_96s_binary": 9,
+      "sets_descending": 9,
+      "delta": 0
+    }
+  ],
+  "conclusion": "identical set counts on every case; no evidence that target order is the bottleneck"
+}

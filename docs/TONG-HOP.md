@@ -50,7 +50,8 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - So với cận trên diện tích: đạt 75–82% cận (trung bình 78,5%). Cận bao lồi chỉ mang tính tham khảo vì bao lồi của các mảnh khác nhau có thể chồng nhau; chỉ cận diện tích là chặt về mặt toán học.
 - **Không có bằng chứng tối ưu.** Muốn biết dư địa thật cần một cận dưới chặt hơn hoặc so sánh với phương pháp mạnh khác; tăng thời gian đơn thuần không cải thiện.
 - Thử thêm chiến lược **polish**: sau binary search, dùng ngân sách còn lại thử lại mục tiêu `n+1` với tối đa 60 giây/lần thay vì 20 giây: **0/10 case cải thiện**. Mã thử nghiệm đã được gỡ; kết quả âm được giữ làm bằng chứng.
-- Bằng chứng: `evidence/optimization-round-150s.json`, `evidence/optimization-round-polish.json`; nghiệm tương ứng: `results/solutions-150s/`, `results/solutions-polish/` (gitignored).
+- Thử chiến lược **descending**: khởi tạo cao hơn nghiệm đã biết 30% rồi đi xuống theo frontier thay vì chia đôi: **0/10 case cải thiện**, số bộ giống hệt trên cả 10 case.
+- Bằng chứng: `evidence/optimization-round-150s.json`, `evidence/optimization-round-polish.json`, `evidence/optimization-round-descending.json`; nghiệm tương ứng trong `results/solutions-*` (gitignored).
 
 ## 5. Sản phẩm mã nguồn
 
