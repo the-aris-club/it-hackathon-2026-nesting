@@ -1,0 +1,99 @@
+{
+  "experiment": "Sparrow (spyrrow 0.10.0) strip packing on the same fixed 10-case development subset",
+  "configuration": {
+    "rotation_step_degrees": 1,
+    "strip_height_mm": 1500,
+    "time_limit_seconds": 20,
+    "workers_per_case": 1,
+    "seed": 0,
+    "parallel_cases": 5,
+    "machine": "macOS arm64"
+  },
+  "baseline": "sets from the 96 s adaptive binary search",
+  "matched_baseline": 2,
+  "improved_baseline": 0,
+  "cases": 10,
+  "rows": [
+    {
+      "case": "set_000000.json",
+      "baseline_sets": 28,
+      "width_at_baseline": 6041.244,
+      "width_at_baseline_plus_one": 6188.46,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000001.json",
+      "baseline_sets": 22,
+      "width_at_baseline": 6148.664,
+      "width_at_baseline_plus_one": 6469.166,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000003.json",
+      "baseline_sets": 16,
+      "width_at_baseline": 6284.511,
+      "width_at_baseline_plus_one": 6636.66,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000004.json",
+      "baseline_sets": 13,
+      "width_at_baseline": 6024.075,
+      "width_at_baseline_plus_one": 6541.91,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000005.json",
+      "baseline_sets": 20,
+      "width_at_baseline": 5899.667,
+      "width_at_baseline_plus_one": 6074.308,
+      "fits_baseline": true,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000006.json",
+      "baseline_sets": 15,
+      "width_at_baseline": 6061.019,
+      "width_at_baseline_plus_one": 6413.663,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000007.json",
+      "baseline_sets": 14,
+      "width_at_baseline": 5947.927,
+      "width_at_baseline_plus_one": 6274.6,
+      "fits_baseline": true,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000009.json",
+      "baseline_sets": 25,
+      "width_at_baseline": 6293.936,
+      "width_at_baseline_plus_one": 6424.199,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000010.json",
+      "baseline_sets": 21,
+      "width_at_baseline": 6179.94,
+      "width_at_baseline_plus_one": 6483.245,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    },
+    {
+      "case": "set_000011.json",
+      "baseline_sets": 9,
+      "width_at_baseline": 6320.875,
+      "width_at_baseline_plus_one": 6966.081,
+      "fits_baseline": false,
+      "fits_baseline_plus_one": false
+    }
+  ],
+  "note": "Sparrow minimises strip width at fixed height; width <= 6000 mm means the target fits. This configuration is not proof that Sparrow cannot do better with other settings."
+}
