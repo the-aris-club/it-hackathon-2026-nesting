@@ -1,0 +1,101 @@
+{
+  "experiment": "fixed 10-case development subset, 150s vs 96s budget",
+  "machine": "xiroserver",
+  "workers": 6,
+  "improved": 0,
+  "worse": 0,
+  "same": 10,
+  "rows": [
+    {
+      "case": "set_000000.json",
+      "sets_96s": 28,
+      "sets_150s": 28,
+      "delta": 0,
+      "area_upper": 35,
+      "hull_upper_indicative": 32,
+      "achieved_over_area_upper": 0.8
+    },
+    {
+      "case": "set_000001.json",
+      "sets_96s": 22,
+      "sets_150s": 22,
+      "delta": 0,
+      "area_upper": 28,
+      "hull_upper_indicative": 25,
+      "achieved_over_area_upper": 0.7857
+    },
+    {
+      "case": "set_000003.json",
+      "sets_96s": 16,
+      "sets_150s": 16,
+      "delta": 0,
+      "area_upper": 20,
+      "hull_upper_indicative": 17,
+      "achieved_over_area_upper": 0.8
+    },
+    {
+      "case": "set_000004.json",
+      "sets_96s": 13,
+      "sets_150s": 13,
+      "delta": 0,
+      "area_upper": 17,
+      "hull_upper_indicative": 15,
+      "achieved_over_area_upper": 0.7647
+    },
+    {
+      "case": "set_000005.json",
+      "sets_96s": 20,
+      "sets_150s": 20,
+      "delta": 0,
+      "area_upper": 26,
+      "hull_upper_indicative": 23,
+      "achieved_over_area_upper": 0.7692
+    },
+    {
+      "case": "set_000006.json",
+      "sets_96s": 15,
+      "sets_150s": 15,
+      "delta": 0,
+      "area_upper": 20,
+      "hull_upper_indicative": 17,
+      "achieved_over_area_upper": 0.75
+    },
+    {
+      "case": "set_000007.json",
+      "sets_96s": 14,
+      "sets_150s": 14,
+      "delta": 0,
+      "area_upper": 18,
+      "hull_upper_indicative": 16,
+      "achieved_over_area_upper": 0.7778
+    },
+    {
+      "case": "set_000009.json",
+      "sets_96s": 25,
+      "sets_150s": 25,
+      "delta": 0,
+      "area_upper": 31,
+      "hull_upper_indicative": 28,
+      "achieved_over_area_upper": 0.8065
+    },
+    {
+      "case": "set_000010.json",
+      "sets_96s": 21,
+      "sets_150s": 21,
+      "delta": 0,
+      "area_upper": 26,
+      "hull_upper_indicative": 24,
+      "achieved_over_area_upper": 0.8077
+    },
+    {
+      "case": "set_000011.json",
+      "sets_96s": 9,
+      "sets_150s": 9,
+      "delta": 0,
+      "area_upper": 11,
+      "hull_upper_indicative": 9,
+      "achieved_over_area_upper": 0.8182
+    }
+  ],
+  "note": "hull_upper_indicative is not a rigorous bound because convex hulls of different pieces may overlap; area_upper is rigorous."
+}

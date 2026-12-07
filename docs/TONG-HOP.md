@@ -44,6 +44,13 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - Toàn bộ 1000 case: 1000/1000 nghiệm hợp lệ nội bộ; checker trang báo `GAP_VIOLATION` trên 529 case (1010 cặp), nhưng đo độc lập mọi cặp đều cách nhau **≥ 1,00101 mm** → dương tính giả do lỗi xử lý cạnh gần song song của checker.
 - Sau điều chỉnh góc tối thiểu (≤ 1e-6 rad, phép biến đổi cứng hợp lệ): **1000/1000 pass checker của trang** và **1000/1000 vẫn hợp lệ nội bộ**.
 
+### Thử tối ưu thêm trên 10 case phát triển cố định
+
+- Chạy lại cùng engine với ngân sách **150 giây/case** thay vì 96 giây: **0/10 case cải thiện**, 10/10 giữ nguyên số bộ. Nhiều thời gian hơn không giúp gì trên tập này, dấu hiệu chiến lược tìm kiếm hiện tại đã bão hòa.
+- So với cận trên diện tích: đạt 75–82% cận (trung bình 78,5%). Cận bao lồi chỉ mang tính tham khảo vì bao lồi của các mảnh khác nhau có thể chồng nhau; chỉ cận diện tích là chặt về mặt toán học.
+- **Không có bằng chứng tối ưu.** Muốn biết dư địa thật cần một cận dưới chặt hơn hoặc so sánh với phương pháp mạnh khác; tăng thời gian đơn thuần không cải thiện.
+- Bằng chứng: `evidence/optimization-round-150s.json`; nghiệm 150 giây: `results/solutions-150s/` (gitignored).
+
 ## 5. Sản phẩm mã nguồn
 
 - `nesting/`: `solver.py`, `packing.py`, `optimize.py`, `optimize_worker.py`, `validate.py`, `nudge.py`, `report.py`, `batch.py`, `evaluate.py`, `split.py`, `__main__.py`.
