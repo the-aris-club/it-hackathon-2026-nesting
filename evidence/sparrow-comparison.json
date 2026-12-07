@@ -95,5 +95,76 @@
       "fits_baseline_plus_one": false
     }
   ],
-  "note": "Sparrow minimises strip width at fixed height; width <= 6000 mm means the target fits. This configuration is not proof that Sparrow cannot do better with other settings."
+  "note": "Sparrow minimises strip width at fixed height; width <= 6000 mm means the target fits. This configuration is not proof that Sparrow cannot do better with other settings.",
+  "stronger_configuration": {
+    "rotation_step_degrees": 0.5,
+    "time_limit_seconds": 60,
+    "workers_per_case": 2,
+    "seed": 0,
+    "parallel_cases": 5,
+    "cases": 10,
+    "improved": 0,
+    "rows": [
+      {
+        "case": "set_000000.json",
+        "target": 29,
+        "width": 6040.875,
+        "fits": false
+      },
+      {
+        "case": "set_000001.json",
+        "target": 23,
+        "width": 6187.907,
+        "fits": false
+      },
+      {
+        "case": "set_000003.json",
+        "target": 17,
+        "width": 6601.421,
+        "fits": false
+      },
+      {
+        "case": "set_000004.json",
+        "target": 14,
+        "width": 6172.035,
+        "fits": false
+      },
+      {
+        "case": "set_000005.json",
+        "target": 21,
+        "width": 6132.608,
+        "fits": false
+      },
+      {
+        "case": "set_000006.json",
+        "target": 16,
+        "width": 6207.822,
+        "fits": false
+      },
+      {
+        "case": "set_000007.json",
+        "target": 15,
+        "width": 6180.373,
+        "fits": false
+      },
+      {
+        "case": "set_000009.json",
+        "target": 26,
+        "width": 6133.558,
+        "fits": false
+      },
+      {
+        "case": "set_000010.json",
+        "target": 22,
+        "width": 6232.85,
+        "fits": false
+      },
+      {
+        "case": "set_000011.json",
+        "target": 10,
+        "width": 6814.719,
+        "fits": false
+      }
+    ]
+  }
 }
