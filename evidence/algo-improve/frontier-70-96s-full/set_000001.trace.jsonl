@@ -1,0 +1,5 @@
+{"target": 22, "cap": 8.0, "result": "ok", "sets": 22, "elapsed": 4.9669386250316165, "time": 354946.241018708}
+{"target": 25, "cap": 8.0, "result": "error", "elapsed": 8.222102083964273, "time": 354954.46372275}
+{"target": 23, "cap": 8.0, "result": "error", "elapsed": 8.73658200004138, "time": 354963.2006685}
+{"phase": "frontier", "lower": 22, "area_upper": 28, "remaining": 54.39938795717899, "time": 354963.201105875}
+{"target": 23, "cap": 50.0, "result": "ok", "sets": 23, "elapsed": 36.81377120903926, "time": 355000.014965791}
