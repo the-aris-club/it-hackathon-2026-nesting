@@ -361,3 +361,34 @@ def test_evaluate_scores_failed_case(tmp_path):
     assert not record["valid"]
     assert record["sets"] == 0
     assert record["waste"] == 100
+
+
+def test_deadline_caps_single_run(tmp_path):
+    problem = {"L": 5, "W": 2, "pieces": [{"id": "a", "quantity": 1, "radius": 1}]}
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(problem))
+    binary = tmp_path / "slow_solver"
+    binary.write_text("#!/usr/bin/env python3\nimport time\ntime.sleep(10)\n")
+    binary.chmod(0o755)
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "nesting",
+            "optimize",
+            str(path),
+            "--binary",
+            str(binary),
+            "--seconds",
+            "30",
+            "--deadline",
+            "2",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=8,
+    )
+    result = validate(problem, json.loads(run.stdout))
+    assert result.valid
+    assert result.sets == 1

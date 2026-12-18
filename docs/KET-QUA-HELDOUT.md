@@ -43,6 +43,7 @@ Bản ghi **không lưu placements của từng test**, nên báo cáo này khô
 
 - Checker nội bộ dùng dung sai bảo thủ hơn đề, chưa đối chiếu checker BTC. Hợp lệ nội bộ không bảo đảm được BTC chấp nhận.
 - Chỉ một lần chạy mỗi phương pháp; kết quả không chứng minh tối ưu, độ ổn định theo seed hay thứ hạng so với đội khác.
+- Nghiệm đã lưu trong `results/solutions-0e01a4a` không khớp placements của đúng lượt chạy ghi trong bằng chứng: 39/200 case thấp hơn (tổng 3.539 so với 3.580), có mtime khác. Các số liệu JSONL vẫn nhất quán, nhưng hình học của đúng lượt đó không thể kiểm chứng lại từ dữ liệu đã lưu. Chi tiết: `docs/KIEM-CHUNG.md`.
 - Bộ tìm kiếm có giới hạn thực nghiệm 2.000 mảnh, và không bảo đảm deadline cứng trong mọi điều kiện máy hay dữ liệu.
 - Quyền dùng dữ liệu, mã viết trước, binary và cách chấm phải được BTC xác nhận trước khi nộp.
 

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from math import hypot, isfinite, pi
 from typing import Any
 
+from shapely.errors import GEOSException
 from shapely.geometry import Point, Polygon
 
 EPS = 1e-8
@@ -136,5 +137,12 @@ def validate(problem: dict[str, Any], solution: dict[str, Any]) -> Result:
         )
         used = len(counts) * set_area
         return Result(True, len(counts), area - used, used / area, ())
-    except (KeyError, TypeError, ValueError, IndexError, OverflowError) as error:
+    except (
+        KeyError,
+        TypeError,
+        ValueError,
+        IndexError,
+        OverflowError,
+        GEOSException,
+    ) as error:
         return Result(False, 0, area, 0.0, (str(error),))

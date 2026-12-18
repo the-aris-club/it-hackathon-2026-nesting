@@ -2,8 +2,6 @@
 
 import math
 
-import pytest
-
 from nesting.validate import validate
 
 SQUARE = [[0, 0], [10, 0], [10, 10], [0, 10]]
@@ -211,10 +209,6 @@ def test_degenerate_and_duplicate_vertex_submissions_are_rejected():
     assert not validate(polygon, duplicated).valid
 
 
-@pytest.mark.xfail(
-    reason="extreme finite coordinates overflow the best-fit rotation; GEOS then raises",
-    strict=True,
-)
 def test_extreme_finite_coordinates_are_rejected_without_crashing():
     polygon = problem(SQUARE)
     huge = [[0, 0], [1e308, 0], [0, 1e308], [0, 0]]

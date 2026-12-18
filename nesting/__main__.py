@@ -1,4 +1,4 @@
-"""Local research commands. Runtime limits are not yet hard deadlines."""
+"""Local research commands. --deadline adds a process-level wall-clock cap."""
 
 import argparse
 import json
@@ -11,6 +11,15 @@ from nesting.optimize import optimize
 from nesting.packing import pack
 from nesting.solver import solve
 from nesting.validate import validate
+
+
+def _search_budget(requested: float, deadline: float | None, start: float) -> float:
+    """Clamp a search budget so validation and output still fit the deadline."""
+    if deadline is None:
+        return requested
+    reserve = min(10.0, max(1.0, deadline * 0.1))
+    remaining = deadline - (monotonic() - start) - reserve
+    return max(0.0, min(requested, remaining))
 
 
 def main() -> None:
@@ -33,6 +42,12 @@ def main() -> None:
         default=10.0,
         help="solver search budget, not a hard runtime limit",
     )
+    parser.add_argument(
+        "--deadline",
+        type=float,
+        default=None,
+        help="optional hard wall-clock limit for the whole process (seconds)",
+    )
     args = parser.parse_args()
     start = monotonic()
     if args.input == "-":
@@ -43,22 +58,26 @@ def main() -> None:
         if not args.solution:
             parser.error("validate requires --solution")
         solution = json.loads(Path(args.solution).read_text(encoding="utf-8"))
-    elif args.command == "optimize" or (
-        args.command == "benchmark" and args.engine == "adaptive"
-    ):
-        if not args.binary:
-            parser.error("optimize requires --binary")
-        solution = optimize(
-            problem, args.binary, max(0.0, args.seconds - (monotonic() - start))
-        )
-    elif args.command == "pack" or (
-        args.command == "benchmark" and args.engine == "packing"
-    ):
-        if not args.binary:
-            parser.error("pack requires --binary")
-        solution = pack(problem, args.binary, args.sets, args.seconds)
     else:
-        solution = solve(problem, args.seconds)
+        budget = _search_budget(args.seconds, args.deadline, start)
+        if args.command == "optimize" or (
+            args.command == "benchmark" and args.engine == "adaptive"
+        ):
+            if not args.binary:
+                parser.error("optimize requires --binary")
+            solution = optimize(problem, args.binary, budget)
+        elif args.command == "pack" or (
+            args.command == "benchmark" and args.engine == "packing"
+        ):
+            if not args.binary:
+                parser.error("pack requires --binary")
+            solution = (
+                pack(problem, args.binary, args.sets, budget)
+                if budget > 0
+                else {"placements": []}
+            )
+        else:
+            solution = solve(problem, budget)
     result = validate(problem, solution)
     if args.command in ("solve", "pack", "optimize"):
         # A malformed placement must never be emitted as a competitive solution.
