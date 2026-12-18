@@ -59,6 +59,7 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 
 - 2.000/2.000 nghiệm đã lưu hợp lệ theo checker nội bộ (200 giữ riêng + 800 phát triển, cả bản nudged); 414.095 điểm đặt đúng schema BTC, 0 vi phạm. Chi tiết và các phát hiện F1/F2: `docs/KIEM-CHUNG.md`.
 - Chiến lược "biên" (dồn ngân sách vào mục tiêu n+1) không cải thiện: 364 so với 364 bộ trên 20 case, hai lượt. Các cấu hình solver/objective khác ở biên cũng không thêm bộ. Mã solver được hoàn lại; bằng chứng ở `evidence/algo-improve/`, tóm tắt ở `docs/TONG-HOP-THUAT-TOAN.md`.
+- Hậu xử lý local search/compaction/ruin & recreate cũng không thêm bộ nào trên các nghiệm đã thử; mã được gỡ, bằng chứng ở `evidence/algo-improve/local-search/`, tóm tắt ở `docs/TONG-HOP-LOCAL-SEARCH.md`.
 - Thêm `--deadline` cho một lần chạy (giới hạn cứng toàn tiến trình), vì `--seconds` chỉ là ngân sách tìm kiếm.
 
 ## 5. Sản phẩm mã nguồn
