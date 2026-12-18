@@ -1,80 +1,76 @@
-# Cải thiện thuật toán tìm số bộ
+# Đánh giá chiến lược tìm kiếm biên cho adaptive
 
-Nhánh `algo-improve`, tách từ `2b3d5ad`. Kết quả nghiên cứu nội bộ, không phải điểm BTC.
+Nhánh `algo-improve`, tách từ `2b3d5ad`. Kết quả nghiên cứu nội bộ, không phải điểm BTC. Không kết luận tối ưu.
 
-## 1. Vấn đề phát hiện được
+## 1. Bối cảnh
 
-Chiến lược adaptive cũ chia đôi khoảng `[lower, upper]` với `upper` là cận diện tích. Cận này rất lỏng với xếp rập bất quy tắc (nghiệm hiện tại chỉ đạt 75–82% cận), nên các lần thử mục tiêu cao gần như chắc chắn thất bại mà vẫn đốt tới 20 giây mỗi lần. Khi khoảng khép lại, vòng lặp dừng và trả về ngay, dù mới dùng 24–66 giây trong ngân sách 96 giây (10 case phát triển, đo trên Mac). Trong khi đó, thử trực tiếp mục tiêu `n+1` một lần với hạn 60 giây đạt thêm bộ trên **6/10 case** (xem mục 4).
+Chiến lược adaptive cũ chia đôi khoảng `[lower, upper]` với `upper` là cận diện tích. Cận này rất lỏng với xếp rập bất quy tắc (nghiệm chỉ đạt 75–82% cận), nên các lần thử mục tiêu cao gần như chắc chắn thất bại mà vẫn đốt tới 20 giây mỗi lần. Khi khoảng khép lại, vòng lặp dừng ngay, dù mới dùng 24–66 giây trong ngân sách 96 giây. Thử trực tiếp mục tiêu `n+1` một lần với hạn 60 giây lại đạt thêm bộ trên 6/10 case đầu tiên.
 
-## 2. Cách đo
+Vì vậy `optimize_worker` được đổi ở commit `c7d7723` thành: bracket nhanh (hạn 8 giây/lần), giữ 70% thời gian cho biên, hạn tăng dần sau thất bại và leo tiếp sau thành công. Trên 10 case phát triển đầu tiên chiến lược này cho 187 bộ so với 186 của chiến lược cũ; một lượt riêng trên 5 case cho 99 → 101. Mẫu nhỏ và được chọn từ bằng chứng cũ nên đánh giá lại dưới đây mới là căn cứ chính.
 
-- Tập con phát triển cố định (10 case): `set_000000`, `set_000001`, `set_000003`, `set_000004`, `set_000005`, `set_000006`, `set_000007`, `set_000009`, `set_000010`, `set_000011`.
-- Ngân sách 96 giây tìm kiếm mỗi case (`nesting.batch --limit 120`), chạy 3 case song song trên Mac 10 nhân. Một worker khác chạy song song trên cùng máy nên thời gian tường có thể nhiễu; số bộ và tính hợp lệ là số đo chính.
+## 2. Giao thức đánh giá lại
+
+- 20 case phát triển cố định, chọn `sorted(development)[::40]` từ `data/splits.json`; danh sách ghi ở `evidence/algo-improve/rounds/cases-20.txt`. Không dùng tập giữ riêng.
+- Ngân sách 96 giây tìm kiếm mỗi case (`nesting.batch --limit 120`), 3 case song song, Mac 10 nhân. Một worker khác chạy song song trên cùng máy nên thời gian tường có thể nhiễu; số bộ và tính hợp lệ là số đo chính.
+- Mã cũ chạy từ snapshot `git archive 2b3d5ad`; mã mới từ worktree.
+- Lượt 1: cũ rồi mới. Nếu tổng chênh ≤ 2 bộ thì chạy lượt 2 với thứ tự đảo (mới rồi cũ), ghi từng lượt.
 - Mọi nghiệm đều qua `nesting.validate` trước khi được tính.
 
-## 3. Thay đổi
+## 3. Kết quả 20 case
 
-`nesting/optimize_worker.py`:
+| Lượt | Thứ tự | Chiến lược cũ | Chiến lược biên | Chênh |
+|---|---|---:|---:|---:|
+| 1 | cũ → mới | 364 | 364 | 0 |
+| 2 | mới → cũ | 364 | 364 | 0 |
+| **Trung bình** | | **364** | **364** | **0** |
 
-- Giai đoạn bracket dùng hạn 8 giây mỗi lần thử để nhanh chóng có `lower` gần đúng.
-- Giữ 70% thời gian còn lại cho **biên**: thử `lower+1` với hạn lớn (50 giây, tăng dần tối đa 60 giây sau mỗi lần thất bại); mỗi lần thành công lại leo tiếp.
-- Thất bại ở biên không kết luận bất khả thi; checkpoint vẫn là nghiệm hợp lệ tốt nhất.
-- Biến môi trường `NESTING_TRACE` ghi một dòng JSON cho mỗi lần thử để phân tích ngoại tuyến (không bắt buộc).
+Theo từng case, gộp hai lượt: chiến lược biên hơn ở `set_000505` (+1) và `set_000669` (+1), kém ở `set_000564` (−1) và `set_000767` (−1), 16 case hòa. Mỗi chiến lược cho cùng số bộ ở cả hai lượt, tức thực tế tất định trên tập này.
 
-`tools/frontier_probe.py` là công cụ thử nghiệm: dựng instance mục tiêu cố định như `nesting.packing.pack` nhưng đổi được objective, gap, số bin và truyền tham số cho PackingSolver, rồi kiểm tra certificate bằng `nesting.validate`.
+Thời gian: chiến lược cũ dùng 24–78 giây/case (chạm hạn 77 giây ở `set_000767`), chiến lược biên luôn 77–78 giây/case.
 
-## 4. Kết quả
+## 4. Kiểm tra ngắn ở ngân sách 110 giây
 
-### So trước/sau ở cùng ngân sách 96 giây
+Sáu case (`000000`, `000104`, `000505`, `000564`, `000669`, `000767`), mỗi chiến lược một lượt:
 
-| Case | Chiến lược cũ | Chiến lược biên |
+| Ngân sách | Chiến lược cũ | Chiến lược biên |
 |---|---:|---:|
-| set_000000 | 29 | 29 |
-| set_000001 | 22 | **23** |
-| set_000003 | 16 | 16 |
-| set_000004 | 14 | 14 |
-| set_000005 | 21 | 21 |
-| set_000006 | 15 | 15 |
-| set_000007 | 14 | 14 |
-| set_000009 | 25 | 25 |
-| set_000010 | 21 | 21 |
-| set_000011 | 9 | 9 |
-| **Tổng** | **186** | **187** |
+| 96 giây | 139 | 139 |
+| 110 giây | 144 | 147 |
 
-Một lượt riêng trên 5 case (`set_000000/6/9/10/11`) trước đó: 99 → 101 (thêm bộ ở `set_000009` và `set_000010`). Lượt chạy đầy đủ sau đó chỉ đạt 99 trên đúng 5 case này: lần thử ở biên là **ngẫu nhiên**, nên hai lượt không lặp lại nhau. Kỳ vọng thực tế là `+1` đến `+2` bộ trên 10 case, không phải một con số cố định.
+Cả hai chiến lược đều được thêm bộ khi có thêm thời gian (chiến lược cũ cũng chạm hạn ở một case). Chênh +3 bộ của chiến lược biên trên 6 case, một lượt, nằm trong nhiễu ±1–2 bộ/case; không đủ để kết luận.
 
-### Thử trực tiếp mục tiêu `n+1` một lần, hạn 60 giây
+## 5. Kết luận
 
-Đạt: `set_000000` (30 bộ), `set_000001` (23), `set_000005` (22), `set_000007` (15), `set_000009` (26), `set_000010` (22). Không đạt trong 60 giây: `set_000003`, `set_000004`, `set_000006`, `set_000011`.
+Tiêu chí chốt: giữ nếu trung bình tốt hơn rõ ràng (ví dụ +≥ 0,5 bộ/10 case hoặc thắng ở ≥ 2/3 số lượt so sánh). Kết quả: trung bình 0 bộ/10 case, 2 case thắng và 2 case thua, hai lượt hòa. **Không đủ bằng chứng để giữ.**
 
-Thời điểm thành công rải từ 12 đến 36 giây, nên một lần thử 50–60 giây mới đủ cho phần lớn case; ngân sách 96 giây vừa đủ một lần thử như vậy sau khi bracket.
+Vì vậy `nesting/optimize_worker.py` đã được hoàn lại như `2b3d5ad`; công cụ thử nghiệm, bằng chứng và tài liệu này được giữ. Ngoài chuyện không cải thiện số bộ, chiến lược biên còn dùng nhiều thời gian hơn hẳn (77–78 giây so với 24–78 giây mỗi case), làm tăng rủi ro chạm hạn chót mà không đổi kết quả.
 
-## 5. Hướng đã thử và không cải thiện
+## 6. Những hướng đã thử và không cải thiện
 
-- Trước đó (không lặp lại): tăng ngân sách 150 giây, polish, descending, Sparrow cấu hình mạnh hơn – 0/10 case.
-- Cấu hình PackingSolver ở biên, 40 giây, trên `set_000006` (n+1 = 16) và `set_000011` (n+1 = 10): `not-anytime`, `use-tree-search-relative-positions`, `use-tree-search-maximal-spaces`, `use-tree-search-periodic-packing`, `reduce=false`, `seed=1` – không thêm bộ nào.
-- Objective khác ở biên: `open-dimension-x`, `bin-packing-with-leftovers`, và bin-packing 2 bin (mở khoá column generation / value correction) – không thêm bộ nào. `open-dimension-x` đạt 26 bộ cho `set_000009` trong 40 giây, tương đương feasibility.
-- Khe 1.0 mm thay vì 1.001 và approximation ratio 0.01 – không thêm bộ nào.
+- Tăng ngân sách lên 150 giây, polish, descending, Sparrow cấu hình mạnh hơn: 0/10 case (bằng chứng trước).
+- Cấu hình PackingSolver ở biên, 40 giây, trên `set_000006` (n+1 = 16) và `set_000011` (n+1 = 10): `not-anytime`, `use-tree-search-relative-positions`, `use-tree-search-maximal-spaces`, `use-tree-search-periodic-packing`, `reduce=false`, `seed=1` – không thêm bộ.
+- Objective khác ở biên: `open-dimension-x`, `bin-packing-with-leftovers`, bin-packing 2 bin – không thêm bộ. `open-dimension-x` đạt 26 bộ cho `set_000009` trong 40 giây, tương đương feasibility.
+- Khe 1.0 mm thay vì 1.001 và approximation ratio 0.01 – không thêm bộ.
 
-Bằng chứng số: `evidence/algo-improve/summary.json` và các thư mục con `current-96s`, `frontier-70-96s-full` (kèm trace), `frontier-60s`, `config-screen`, `objective-screen`, `bins-screen`, `gap-approx-screen`.
+## 7. Hạn chế
 
-## 6. Hạn chế
-
-- PackingSolver chạy Anytime đa luồng nên kết quả không tất định; chênh lệch ±1 bộ giữa các lượt là bình thường.
-- Mẫu 10 case, một máy, có tải nền từ worker khác; chưa đánh giá trên toàn bộ 800 case phát triển.
-- Chưa chứng minh tối ưu: không có case nào được solver chứng minh bất khả thi ở `n+1`.
+- 20 case, hai lượt, một máy có tải nền; phần 110 giây chỉ 6 case, một lượt.
+- PackingSolver chạy Anytime đa luồng nên kết quả không tất định; chênh ±1 bộ giữa các lượt là nhiễu.
+- Không case nào được solver chứng minh bất khả thi ở `n+1`; không kết luận tối ưu.
 - Checker nội bộ không phải checker BTC.
 
-## 7. Việc nên làm tiếp
+## 8. Việc nên làm tiếp
 
-- Khi chấm chỉ chạy một case tại một thời điểm, chạy song song 2–3 lần thử ở biên với seed khác nhau và giữ nghiệm đầu tiên hợp lệ (cần giới hạn luồng cho từng tiến trình).
-- Dùng sát giới hạn 2 phút ở môi trường chấm (`--seconds` lớn hơn 96) để biên có trọn 60–80 giây.
-- Đánh giá lại trên 20–30 case phát triển để giảm nhiễu trước khi chốt.
+- Muốn khai thác giới hạn 2 phút: thử portfolio nhiều seed chạy song song ở biên thay vì một lần thử dài, và đo trên ≥ 20 case.
+- Đánh giá lại trên nhiều case hơn trước khi tin một chênh lệch nhỏ.
+- Cân nhắc bỏ hẳn việc bracket theo cận diện tích lỏng nếu có cận dưới chặt hơn.
 
-## 8. Tái lập
+## 9. Tái lập
 
 ```sh
-# So sánh ở 96 giây (3 case song song)
+# Mã cũ
+git archive 2b3d5ad | tar -x -C <snapshot>
+# Một lượt chiến lược (ví dụ mã mới), 3 case song song
 python -m nesting.batch --limit 120 --engine adaptive --binary <binary> data/training/train/set_000000.json
 # Thử biên trực tiếp
 python tools/frontier_probe.py --case set_000006.json --target 16 --seconds 60 --binary <binary>
