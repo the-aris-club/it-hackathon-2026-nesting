@@ -1,0 +1,67 @@
+{
+  "experiment": "local search after the target search: insertion LNS, compaction and strip repacking on verified adaptive solutions",
+  "machine": "macOS arm64 10 cores, other workloads on the machine",
+  "cases": [
+    {
+      "case": "set_000000",
+      "adaptive_sets": 31,
+      "adaptive_seconds": 60,
+      "local_search_seconds": 120,
+      "local_search_sets": 31,
+      "note": "insertion LNS with ruin and recreate, no compaction"
+    },
+    {
+      "case": "set_000000",
+      "adaptive_sets": 31,
+      "local_search_seconds": 120,
+      "local_search_sets": 31,
+      "note": "same with a compaction pass taking 40% of the budget"
+    },
+    {
+      "case": "set_000310",
+      "adaptive_sets": 8,
+      "adaptive_seconds": 96,
+      "local_search_seconds": 60,
+      "local_search_sets": 8
+    }
+  ],
+  "mechanism_checks": [
+    {
+      "case": "set_000000 weakened to 28 sets by dropping three sets",
+      "local_search_seconds": 5,
+      "local_search_sets": 29,
+      "note": "the LNS can refill a hole that it created, but not improve the solver solution"
+    },
+    {
+      "case": "set_000000 weakened to 28 sets",
+      "local_search_seconds": 90,
+      "local_search_sets": 28,
+      "note": "with compaction, worse than without"
+    }
+  ],
+  "strip_repack": {
+    "note": "cut the sheet at a vertical gap, repack the right strip plus one extra set with PackingSolver",
+    "rows": [
+      {
+        "x0": 3599.2,
+        "strip_width": 2400.8,
+        "removed_pieces": 120,
+        "seconds": 60,
+        "result": "no certificate"
+      },
+      {
+        "x0": 2712.7,
+        "strip_width": 3287.3,
+        "removed_pieces": 312,
+        "seconds": 60,
+        "result": "no certificate"
+      }
+    ]
+  },
+  "verdict": "not enough evidence: no verified solution was improved, so the change is not kept",
+  "limitations": [
+    "the adaptive solver is stochastic and the local search was only tested on a few solutions",
+    "no 20-case round was run because the post-process never improved a verified solution in the offline tests; a round would only measure solver noise",
+    "no optimality claim"
+  ]
+}

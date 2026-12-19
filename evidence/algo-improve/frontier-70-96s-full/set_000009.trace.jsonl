@@ -1,0 +1,8 @@
+{"target": 22, "cap": 8.0, "result": "ok", "sets": 22, "elapsed": 1.1415465419995598, "time": 354942.01175575}
+{"target": 27, "cap": 8.0, "result": "error", "elapsed": 8.07385649997741, "time": 354950.086430833}
+{"target": 24, "cap": 8.0, "result": "ok", "sets": 24, "elapsed": 2.3554962500347756, "time": 354952.442153791}
+{"target": 25, "cap": 8.0, "result": "ok", "sets": 25, "elapsed": 4.700244915962685, "time": 354957.142742958}
+{"target": 26, "cap": 6.549021692608949, "result": "error", "elapsed": 7.073361916991416, "time": 354964.216456166}
+{"phase": "frontier", "lower": 25, "area_upper": 31, "remaining": 53.39283314195927, "time": 354964.216991208}
+{"target": 26, "cap": 50.0, "result": "error", "elapsed": 50.6117358339834, "time": 355014.828826375}
+{"target": 26, "cap": 2.580386391968932, "result": "error", "elapsed": 2.6027349589858204, "time": 355017.432182708}

@@ -1,0 +1,579 @@
+{
+  "experiment": "frontier-focused target search vs binary-search adaptive",
+  "machine": "macOS arm64 10 cores; another worker was running in parallel",
+  "budget": "96 s search budget per case (nesting.batch --limit 120), 3 cases in parallel",
+  "evaluation_20_cases": {
+    "cases": [
+      "set_000000.json",
+      "set_000046.json",
+      "set_000104.json",
+      "set_000155.json",
+      "set_000205.json",
+      "set_000261.json",
+      "set_000310.json",
+      "set_000357.json",
+      "set_000402.json",
+      "set_000454.json",
+      "set_000505.json",
+      "set_000564.json",
+      "set_000615.json",
+      "set_000669.json",
+      "set_000718.json",
+      "set_000767.json",
+      "set_000816.json",
+      "set_000860.json",
+      "set_000906.json",
+      "set_000957.json"
+    ],
+    "selection": "sorted(development split)[::40]",
+    "rounds": [
+      {
+        "round": 1,
+        "order": [
+          "old",
+          "new"
+        ],
+        "old_total": 364,
+        "new_total": 364,
+        "old_rows": {
+          "set_000000": {
+            "sets": 28,
+            "valid": true,
+            "seconds": 60.31
+          },
+          "set_000046": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 60.46
+          },
+          "set_000104": {
+            "sets": 29,
+            "valid": true,
+            "seconds": 48.31
+          },
+          "set_000155": {
+            "sets": 20,
+            "valid": true,
+            "seconds": 55.86
+          },
+          "set_000205": {
+            "sets": 19,
+            "valid": true,
+            "seconds": 48.02
+          },
+          "set_000261": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 44.01
+          },
+          "set_000310": {
+            "sets": 7,
+            "valid": true,
+            "seconds": 24.09
+          },
+          "set_000357": {
+            "sets": 24,
+            "valid": true,
+            "seconds": 56.3
+          },
+          "set_000402": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 58.03
+          },
+          "set_000454": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 38.57
+          },
+          "set_000505": {
+            "sets": 16,
+            "valid": true,
+            "seconds": 47.58
+          },
+          "set_000564": {
+            "sets": 28,
+            "valid": true,
+            "seconds": 63.07
+          },
+          "set_000615": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 44.31
+          },
+          "set_000669": {
+            "sets": 7,
+            "valid": true,
+            "seconds": 27.22
+          },
+          "set_000718": {
+            "sets": 12,
+            "valid": true,
+            "seconds": 38.67
+          },
+          "set_000767": {
+            "sets": 31,
+            "valid": true,
+            "seconds": 77.18
+          },
+          "set_000816": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 42.78
+          },
+          "set_000860": {
+            "sets": 11,
+            "valid": true,
+            "seconds": 33.6
+          },
+          "set_000906": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 40.33
+          },
+          "set_000957": {
+            "sets": 26,
+            "valid": true,
+            "seconds": 67.59
+          }
+        },
+        "new_rows": {
+          "set_000000": {
+            "sets": 28,
+            "valid": true,
+            "seconds": 77.63
+          },
+          "set_000046": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 78.17
+          },
+          "set_000104": {
+            "sets": 29,
+            "valid": true,
+            "seconds": 77.99
+          },
+          "set_000155": {
+            "sets": 20,
+            "valid": true,
+            "seconds": 78.01
+          },
+          "set_000205": {
+            "sets": 19,
+            "valid": true,
+            "seconds": 78.11
+          },
+          "set_000261": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 77.91
+          },
+          "set_000310": {
+            "sets": 7,
+            "valid": true,
+            "seconds": 77.26
+          },
+          "set_000357": {
+            "sets": 24,
+            "valid": true,
+            "seconds": 77.63
+          },
+          "set_000402": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 77.62
+          },
+          "set_000454": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 77.23
+          },
+          "set_000505": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 77.63
+          },
+          "set_000564": {
+            "sets": 27,
+            "valid": true,
+            "seconds": 77.91
+          },
+          "set_000615": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 77.21
+          },
+          "set_000669": {
+            "sets": 8,
+            "valid": true,
+            "seconds": 77.31
+          },
+          "set_000718": {
+            "sets": 12,
+            "valid": true,
+            "seconds": 77.52
+          },
+          "set_000767": {
+            "sets": 30,
+            "valid": true,
+            "seconds": 77.91
+          },
+          "set_000816": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 77.07
+          },
+          "set_000860": {
+            "sets": 11,
+            "valid": true,
+            "seconds": 77.3
+          },
+          "set_000906": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 77.33
+          },
+          "set_000957": {
+            "sets": 26,
+            "valid": true,
+            "seconds": 78.02
+          }
+        }
+      },
+      {
+        "round": 2,
+        "order": [
+          "new",
+          "old"
+        ],
+        "old_total": 364,
+        "new_total": 364,
+        "old_rows": {
+          "set_000000": {
+            "sets": 28,
+            "valid": true,
+            "seconds": 61.31
+          },
+          "set_000046": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 63.63
+          },
+          "set_000104": {
+            "sets": 29,
+            "valid": true,
+            "seconds": 52.53
+          },
+          "set_000155": {
+            "sets": 20,
+            "valid": true,
+            "seconds": 59.75
+          },
+          "set_000205": {
+            "sets": 19,
+            "valid": true,
+            "seconds": 51.93
+          },
+          "set_000261": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 47.0
+          },
+          "set_000310": {
+            "sets": 7,
+            "valid": true,
+            "seconds": 25.77
+          },
+          "set_000357": {
+            "sets": 24,
+            "valid": true,
+            "seconds": 60.7
+          },
+          "set_000402": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 61.11
+          },
+          "set_000454": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 40.25
+          },
+          "set_000505": {
+            "sets": 16,
+            "valid": true,
+            "seconds": 47.35
+          },
+          "set_000564": {
+            "sets": 28,
+            "valid": true,
+            "seconds": 65.86
+          },
+          "set_000615": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 46.35
+          },
+          "set_000669": {
+            "sets": 7,
+            "valid": true,
+            "seconds": 29.92
+          },
+          "set_000718": {
+            "sets": 12,
+            "valid": true,
+            "seconds": 39.4
+          },
+          "set_000767": {
+            "sets": 31,
+            "valid": true,
+            "seconds": 77.31
+          },
+          "set_000816": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 45.41
+          },
+          "set_000860": {
+            "sets": 11,
+            "valid": true,
+            "seconds": 37.36
+          },
+          "set_000906": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 41.27
+          },
+          "set_000957": {
+            "sets": 26,
+            "valid": true,
+            "seconds": 70.37
+          }
+        },
+        "new_rows": {
+          "set_000000": {
+            "sets": 28,
+            "valid": true,
+            "seconds": 77.46
+          },
+          "set_000046": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 78.03
+          },
+          "set_000104": {
+            "sets": 29,
+            "valid": true,
+            "seconds": 77.76
+          },
+          "set_000155": {
+            "sets": 20,
+            "valid": true,
+            "seconds": 77.77
+          },
+          "set_000205": {
+            "sets": 19,
+            "valid": true,
+            "seconds": 77.85
+          },
+          "set_000261": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 77.61
+          },
+          "set_000310": {
+            "sets": 7,
+            "valid": true,
+            "seconds": 77.09
+          },
+          "set_000357": {
+            "sets": 24,
+            "valid": true,
+            "seconds": 77.44
+          },
+          "set_000402": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 77.46
+          },
+          "set_000454": {
+            "sets": 18,
+            "valid": true,
+            "seconds": 77.21
+          },
+          "set_000505": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 77.44
+          },
+          "set_000564": {
+            "sets": 27,
+            "valid": true,
+            "seconds": 77.84
+          },
+          "set_000615": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 77.16
+          },
+          "set_000669": {
+            "sets": 8,
+            "valid": true,
+            "seconds": 77.19
+          },
+          "set_000718": {
+            "sets": 12,
+            "valid": true,
+            "seconds": 77.34
+          },
+          "set_000767": {
+            "sets": 30,
+            "valid": true,
+            "seconds": 77.75
+          },
+          "set_000816": {
+            "sets": 9,
+            "valid": true,
+            "seconds": 77.09
+          },
+          "set_000860": {
+            "sets": 11,
+            "valid": true,
+            "seconds": 77.24
+          },
+          "set_000906": {
+            "sets": 17,
+            "valid": true,
+            "seconds": 77.21
+          },
+          "set_000957": {
+            "sets": 26,
+            "valid": true,
+            "seconds": 77.87
+          }
+        }
+      }
+    ],
+    "average_old": 364.0,
+    "average_new": 364.0,
+    "new_wins": [
+      "set_000505",
+      "set_000669"
+    ],
+    "new_losses": [
+      "set_000564",
+      "set_000767"
+    ],
+    "ties": 16,
+    "verdict": "not enough evidence: average delta 0 sets; the change was reverted"
+  },
+  "check_110s_six_cases": {
+    "cases": [
+      "set_000000",
+      "set_000104",
+      "set_000505",
+      "set_000564",
+      "set_000669",
+      "set_000767"
+    ],
+    "at_96s": {
+      "old": 139,
+      "new": 139
+    },
+    "at_110s": {
+      "old": 144,
+      "new": 147
+    },
+    "note": "both strategies gain from the extra time; the +3 of the frontier strategy is within run-to-run noise on 6 cases"
+  },
+  "previous_10_case_round": {
+    "baseline_binary_search_96s": 186,
+    "frontier_search_96s": 187,
+    "five_case_sample": {
+      "cases": [
+        "set_000000",
+        "set_000006",
+        "set_000009",
+        "set_000010",
+        "set_000011"
+      ],
+      "baseline": 99,
+      "frontier": 101,
+      "frontier_full_run": 99
+    },
+    "one_shot_frontier_probes_60s": {
+      "reached": 6,
+      "cases": 10,
+      "rows": {
+        "set_000000": {
+          "target": 30,
+          "valid": true,
+          "sets": 30,
+          "elapsed": 20.45
+        },
+        "set_000001": {
+          "target": 23,
+          "valid": true,
+          "sets": 23,
+          "elapsed": 12.36
+        },
+        "set_000003": {
+          "target": 17,
+          "valid": true,
+          "sets": 0,
+          "elapsed": 60.12
+        },
+        "set_000004": {
+          "target": 15,
+          "valid": true,
+          "sets": 0,
+          "elapsed": 62.17
+        },
+        "set_000005": {
+          "target": 22,
+          "valid": true,
+          "sets": 22,
+          "elapsed": 26.65
+        },
+        "set_000006": {
+          "target": 16,
+          "valid": false,
+          "sets": 0,
+          "elapsed": 60.04
+        },
+        "set_000007": {
+          "target": 15,
+          "valid": true,
+          "sets": 15,
+          "elapsed": 35.74
+        },
+        "set_000009": {
+          "target": 26,
+          "valid": true,
+          "sets": 26,
+          "elapsed": 23.25
+        },
+        "set_000010": {
+          "target": 22,
+          "valid": true,
+          "sets": 22,
+          "elapsed": 20.94
+        },
+        "set_000011": {
+          "target": 10,
+          "valid": true,
+          "sets": 0,
+          "elapsed": 60.11
+        }
+      }
+    }
+  },
+  "negative_results": [
+    "150 s budget: 0/10 (previous evidence)",
+    "polish, descending target orders: 0/10 (previous evidence)",
+    "Sparrow stronger config: 0/10 (previous evidence)",
+    "PackingSolver configs at the frontier (not-anytime, relative positions, maximal spaces, periodic packing, no reduction, seed 1): no new set in 40 s",
+    "objectives at the frontier (open-dimension-x, bin-packing-with-leftovers, 2-bin bin-packing): no new set in 40 s",
+    "gap 1.0 mm instead of 1.001, tighter shape approximation: no new set in 40 s"
+  ]
+}

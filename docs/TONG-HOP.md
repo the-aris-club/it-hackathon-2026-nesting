@@ -55,6 +55,13 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - So sánh với **Sparrow** (spyrrow 0.10.0, chiều cao dải 1500 mm): cấu hình xoay 1°/20 giây khớp được số bộ hiện tại trên **2/10** case; cấu hình mạnh hơn xoay 0,5°/60 giây/2 worker xếp được `n+1` bộ trên **0/10** case. Không case nào vượt kết quả hiện tại; đây không phải chứng minh Sparrow không thể tốt hơn với cấu hình khác.
 - Bằng chứng: `evidence/optimization-round-150s.json`, `evidence/optimization-round-polish.json`, `evidence/optimization-round-descending.json`, `evidence/upper-bound-inflated.json`, `evidence/sparrow-comparison.json`; nghiệm tương ứng trong `results/solutions-*` (gitignored).
 
+### Kiểm chứng độc lập và vòng tối ưu (commit f11d116)
+
+- 2.000/2.000 nghiệm đã lưu hợp lệ theo checker nội bộ (200 giữ riêng + 800 phát triển, cả bản nudged); 414.095 điểm đặt đúng schema BTC, 0 vi phạm. Chi tiết và các phát hiện F1/F2: `docs/KIEM-CHUNG.md`.
+- Chiến lược "biên" (dồn ngân sách vào mục tiêu n+1) không cải thiện: 364 so với 364 bộ trên 20 case, hai lượt. Các cấu hình solver/objective khác ở biên cũng không thêm bộ. Mã solver được hoàn lại; bằng chứng ở `evidence/algo-improve/`, tóm tắt ở `docs/TONG-HOP-THUAT-TOAN.md`.
+- Hậu xử lý local search/compaction/ruin & recreate cũng không thêm bộ nào trên các nghiệm đã thử; mã được gỡ, bằng chứng ở `evidence/algo-improve/local-search/`, tóm tắt ở `docs/TONG-HOP-LOCAL-SEARCH.md`.
+- Thêm `--deadline` cho một lần chạy (giới hạn cứng toàn tiến trình), vì `--seconds` chỉ là ngân sách tìm kiếm.
+
 ## 5. Sản phẩm mã nguồn
 
 - `nesting/`: `solver.py`, `packing.py`, `optimize.py`, `optimize_worker.py`, `validate.py`, `nudge.py`, `report.py`, `batch.py`, `evaluate.py`, `split.py`, `__main__.py`.
@@ -68,6 +75,8 @@ Adaptive thắng 199 test, hòa 1; tổng WA giảm **63,29%**. Đây là mức 
 - `docs/THI-NGHIEM.md`: giao thức chạy và các mốc.
 - `docs/CHECKLIST-NOP.md`: hạng mục còn lại của đội/BTC.
 - `docs/CAU-HOI-BTC.md`: câu hỏi chưa gửi.
+- `docs/KIEM-CHUNG.md`: kiểm chứng độc lập checker, 2.000 nghiệm đã lưu, nudge, deadline, schema.
+- `docs/TONG-HOP-THUAT-TOAN.md`: các vòng tối ưu thuật toán và kết quả âm.
 - `docs/DE-XUAT-DU-THI.md`: đề xuất đề tài.
 - `docs/DEMO-VA-PHAN-BIEN.md`: kịch bản demo và phản biện.
 - `docs/KHAI-BAO-AI.md`, `docs/PHU-THUOC-VA-GIAY-PHEP.md`, `PROVENANCE.md`.

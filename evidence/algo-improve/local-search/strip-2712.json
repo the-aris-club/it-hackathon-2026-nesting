@@ -1,0 +1,10 @@
+{"sets": 31, "x0": 2712.7, "removed": 312, "strip_free": 737379.5995965009, "strip_area": 4930950.0}
+Traceback (most recent call last):
+  File "/Users/xirothedev/.local/share/opencode/worktree/0414b1/algo-improve/tools/strip_repack.py", line 139, in <module>
+    main()
+  File "/Users/xirothedev/.local/share/opencode/worktree/0414b1/algo-improve/tools/strip_repack.py", line 110, in main
+    sub_solution = pack(sub_problem, args.binary, 1, args.seconds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xirothedev/.local/share/opencode/worktree/0414b1/algo-improve/nesting/packing.py", line 78, in pack
+    raise RuntimeError("PackingSolver produced no certificate")
+RuntimeError: PackingSolver produced no certificate

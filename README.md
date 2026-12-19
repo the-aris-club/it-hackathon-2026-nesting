@@ -39,7 +39,8 @@ cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --
 .venv/bin/python -m nesting.batch --limit 120 --engine adaptive --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular" data/training/train/set_000000.json
 
 # Tự tìm nhiều mục tiêu; input từ file hoặc stdin (-).
-.venv/bin/python -m nesting optimize data/training/train/set_000000.json --seconds 115 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
+# --deadline áp giới hạn cứng toàn tiến trình (nên dùng khi nộp).
+.venv/bin/python -m nesting optimize data/training/train/set_000000.json --seconds 105 --deadline 115 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
 
 # Thử một số bộ cố định với PackingSolver đã build ở local.
 .venv/bin/python -m nesting pack data/training/train/set_000000.json --sets 1 --seconds 20 --binary "$PWD/vendor/packingsolver-build/src/irregular/packingsolver_irregular"
@@ -51,7 +52,7 @@ cat data/training/train/set_000000.json | .venv/bin/python -m nesting solve - --
 .venv/bin/ruff check nesting tests
 ```
 
-`benchmark` là lệnh nội bộ đo search và kiểm tra trên một input; `nesting.batch` là lớp giám sát deadline. `--seconds` là ngân sách tìm kiếm, **không phải** giới hạn cứng toàn tiến trình. Kết quả không hợp lệ được thay bằng danh sách rỗng ở lệnh `solve`.
+`benchmark` là lệnh nội bộ đo search và kiểm tra trên một input; `nesting.batch` là lớp giám sát deadline. `--seconds` là ngân sách tìm kiếm, **không phải** giới hạn cứng toàn tiến trình. `--deadline` (tuỳ chọn) áp giới hạn cứng toàn tiến trình và chừa thời gian cho kiểm tra/xuất kết quả; nên dùng khi nộp. Kết quả không hợp lệ được thay bằng danh sách rỗng ở lệnh `solve`.
 
 PackingSolver đã được build trên macOS và xiroserver Linux từ commit trong `PROVENANCE.md`. Trên test phát triển `set_000000.json`, benchmark macOS với cùng giới hạn 120 giây cho baseline **17 bộ**, còn PackingSolver khi thử mục tiêu 30 bộ cho **30 bộ**. Hai kết quả qua checker nội bộ; thời gian toàn tiến trình quan sát lần lượt khoảng 0,11 và 16,37 giây. Phép thử này không chứng minh đó là số bộ tối đa và không đại diện cho toàn bộ dữ liệu. **Chưa đánh giá hiệu quả cạnh tranh hoặc xác nhận tương đương checker BTC.**
 
@@ -82,7 +83,7 @@ Lượt kiểm tra đầu tiên với 20 test đầu của tập phát triển: 
 
 Trên 5 test phát triển đầu tiên của lượt này, PackingSolver đạt mục tiêu được đặt là hơn baseline 1 bộ trong mỗi test, với deadline 20 giây/lượt; kết quả nằm ở `results/packing-dev-5.json`. Lượt thử này không tìm số bộ tối đa và không đại diện cho kết quả các test còn lại.
 
-Xem `docs/KET-QUA-SO-BO.md` cho pilot trên xiroserver, `docs/THI-NGHIEM.md` cho giao thức và các tài liệu nháp khác trong `docs/` cho hồ sơ, demo, khai báo và câu hỏi BTC. Tổng hợp toàn bộ việc đã làm, kết quả và sản phẩm: `docs/TONG-HOP.md`. Từ vựng miền: `GLOSSARY.md`; các quyết định kỹ thuật: `docs/adr/`; quy ước làm việc cho agent: `AGENTS.md` và `docs/agents/`.
+Xem `docs/KET-QUA-SO-BO.md` cho pilot trên xiroserver, `docs/THI-NGHIEM.md` cho giao thức và các tài liệu nháp khác trong `docs/` cho hồ sơ, demo, khai báo và câu hỏi BTC. Kiểm chứng độc lập: `docs/KIEM-CHUNG.md`; các vòng tối ưu thuật toán (kể cả kết quả âm): `docs/TONG-HOP-THUAT-TOAN.md`, `docs/TONG-HOP-LOCAL-SEARCH.md`. Tổng hợp toàn bộ việc đã làm, kết quả và sản phẩm: `docs/TONG-HOP.md`. Từ vựng miền: `GLOSSARY.md`; các quyết định kỹ thuật: `docs/adr/`; quy ước làm việc cho agent: `AGENTS.md` và `docs/agents/`.
 
 Kết quả 200 test giữ riêng của commit `0e01a4a` và giới hạn của phép đo nằm trong `docs/KET-QUA-HELDOUT.md`. Bản ghi và báo cáo máy đọc được lưu ở `evidence/`; `nesting.report` kiểm tra tính nhất quán số liệu, không kiểm tra lại hình học do bản ghi không chứa placements.
 
