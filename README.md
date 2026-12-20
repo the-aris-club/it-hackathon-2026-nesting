@@ -1,5 +1,7 @@
 # Phòng thí nghiệm xếp rập
 
+[![CI](https://github.com/the-aris-club/it-hackathon-2026-nesting/actions/workflows/ci.yml/badge.svg)](https://github.com/the-aris-club/it-hackathon-2026-nesting/actions/workflows/ci.yml)
+
 **Chỉ dùng để nghiên cứu trước cuộc thi. Đây không phải bài nộp chính thức.**
 Xác nhận với BTC trước khi dùng lại mã viết trước, dữ liệu, thư viện hoặc kết quả.
 
