@@ -7,3 +7,9 @@ data/training/
 vendor/
 results/
 *.pyc
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
